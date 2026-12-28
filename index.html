@@ -466,6 +466,7 @@
                                     <th class="px-4 py-3">STATUS</th>
                                     <th class="px-4 py-3">TMT TUGAS</th>
                                     <th class="px-4 py-3">TMT KELUAR</th>
+                                    <th class="px-4 py-3">NOMOR TLPN</th>
                                     <th class="px-4 py-3 text-center no-print">PHOTO</th>
                                     <th class="px-4 py-3 text-right no-print">AKSI</th>
                                 </tr>
@@ -1420,6 +1421,7 @@
                     </td>
                     <td class="px-4 py-3.5 text-slate-600 whitespace-nowrap">${escapeHtml(g.tmt_tugas || '-')}</td>
                     <td class="px-4 py-3.5 text-slate-600 whitespace-nowrap">${escapeHtml(g.tmt_keluar || '-')}</td>
+                    <td class="px-4 py-3.5 text-slate-600 whitespace-nowrap">${escapeHtml(g.telp || '-')}</td>
                     <td class="px-4 py-3.5 text-center whitespace-nowrap no-print">
                         ${g.foto
                             ? `<img src="${escapeHtml(g.foto)}" alt="Foto ${escapeHtml(g.nama || 'PTK')}" class="w-10 h-10 rounded-full object-cover border border-emerald-200 mx-auto">`
@@ -1435,7 +1437,7 @@
                         </button>
                     </td>
                 </tr>
-            `).join('') : `<tr><td colspan="11" class="px-6 py-8 text-center text-slate-400">Tidak ada data PTK ditemukan.</td></tr>`;
+            `).join('') : `<tr><td colspan="12" class="px-6 py-8 text-center text-slate-400">Tidak ada data PTK ditemukan.</td></tr>`;
             lucide.createIcons();
         }
 
@@ -1497,6 +1499,7 @@
                     'STATUS': g.status || '',
                     'TMT TUGAS': g.tmt_tugas || '',
                     'TMT KELUAR': g.tmt_keluar || '-',
+                    'NOMOR TLPN': g.telp || '',
                     'PHOTO': g.foto ? 'Ada' : 'Tidak Ada'
                 }));
             } else if (type === 'murid' || type === 'lulus') {
