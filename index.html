@@ -84,7 +84,7 @@
                     <i id="login-logo-fallback" data-lucide="moon-star" class="w-7 h-7 text-amber-300"></i>
                 </div>
                 <p class="text-[11px] uppercase tracking-[0.2em] text-amber-300 font-semibold mb-1">Welcome To</p>
-                <h1 class="text-xl font-bold tracking-tight">SDIT AL-BURHANIYAH GEDUNG B</h1>
+                <h1 class="text-xl font-bold tracking-tight">SDIT AL-BURHANIYAH "B"</h1>
                 <p class="text-xs text-emerald-100 mt-1">Yayasan Nurul Burhan Suryani • Sistem Informasi Sekolah</p>
             </div>
             <form onsubmit="handleLogin(event)" class="p-7 space-y-4">
@@ -205,21 +205,37 @@
             <main class="flex-1 p-4 lg:p-7 space-y-6">
                 <!-- DASHBOARD VIEW -->
                 <section id="view-dashboard" class="space-y-6 fade-in">
-                    <div class="rounded-2xl bg-gradient-to-r from-emerald-900 via-emerald-800 to-teal-800 text-white p-6 shadow-lg flex flex-col md:flex-row md:items-center md:justify-between gap-4">
-                        <div>
-                            <p class="text-xs uppercase tracking-wider text-amber-300 font-semibold">WELCOME TO</p>
-                            <h2 class="text-xl sm:text-2xl font-bold mt-1">SDIT AL-BURHANIYAH "B"</h2>
-                            <p class="text-xs sm:text-sm text-emerald-100 mt-1">Kp. Cijengkol RT.01 RW.01 Desa Cijengkol, Kec. Setu, Kab. Bekasi, Prov. Jawa Barat</p>
-                        </div>
-                        <div class="flex flex-wrap gap-2">
-                            <button onclick="switchTab('murid')" class="px-4 py-2 rounded-xl bg-white text-emerald-900 text-xs font-bold hover:bg-emerald-50">Data Murid</button>
-                            <button onclick="switchTab('guru')" class="px-4 py-2 rounded-xl bg-amber-400 text-emerald-950 text-xs font-bold hover:bg-amber-300">Data PTK</button>
-                            <button onclick="switchTab('sapras')" class="px-4 py-2 rounded-xl bg-emerald-700 border border-emerald-500/40 text-white text-xs font-bold hover:bg-emerald-600">Sapras</button>
+                    <!-- Welcome Banner -->
+                    <div class="bg-gradient-to-br from-emerald-950 via-emerald-800 to-teal-900 rounded-3xl p-6 sm:p-8 text-white shadow-xl border border-amber-300/20">
+                        <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+                            <div>
+                                <p class="text-sm sm:text-base uppercase tracking-wider text-amber-300 font-bold">SEKOLAH DASAR</p>
+                                <h2 class="text-2xl sm:text-4xl font-extrabold tracking-tight mt-1">AL-BURHANIYAH GEDUNG B</h2>
+                                <p class="text-xs sm:text-sm text-emerald-100 mt-1">Kp. Cijengkol RT.01 RW.01 Desa Cijengkol, Kec. Setu, Kab. Bekasi, Prov. Jawa Barat</p>
+                            </div>
+                            <div class="grid grid-cols-2 gap-2.5 shrink-0 w-full md:w-auto">
+                                <button onclick="switchTab('murid')" class="inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl bg-white text-emerald-900 text-xs font-bold hover:bg-emerald-50 shadow-sm hover:shadow-lg transform transition-all duration-200 hover:-translate-y-1 hover:scale-105 active:scale-95 active:translate-y-0 whitespace-nowrap">
+                                    <i data-lucide="graduation-cap" class="w-4 h-4"></i>
+                                    <span>Data Murid</span>
+                                </button>
+                                <button onclick="switchTab('lulus')" class="inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl bg-sky-400 text-sky-950 text-xs font-bold hover:bg-sky-300 shadow-sm hover:shadow-lg transform transition-all duration-200 hover:-translate-y-1 hover:scale-105 active:scale-95 active:translate-y-0 whitespace-nowrap">
+                                    <i data-lucide="award" class="w-4 h-4"></i>
+                                    <span>Murid Lulus</span>
+                                </button>
+                                <button onclick="switchTab('guru')" class="inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl bg-amber-400 text-emerald-950 text-xs font-bold hover:bg-amber-300 shadow-sm hover:shadow-lg transform transition-all duration-200 hover:-translate-y-1 hover:scale-105 active:scale-95 active:translate-y-0 whitespace-nowrap">
+                                    <i data-lucide="users" class="w-4 h-4"></i>
+                                    <span>Data PTK</span>
+                                </button>
+                                <button onclick="switchTab('sapras')" class="inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl bg-emerald-700 border border-emerald-500/40 text-white text-xs font-bold hover:bg-emerald-600 shadow-sm hover:shadow-lg transform transition-all duration-200 hover:-translate-y-1 hover:scale-105 active:scale-95 active:translate-y-0 whitespace-nowrap">
+                                    <i data-lucide="package" class="w-4 h-4"></i>
+                                    <span>Sapras</span>
+                                </button>
+                            </div>
                         </div>
                     </div>
 
-                    <!-- Primary KPI Cards -->
-                    <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
+                    <!-- Main KPI Cards -->
+                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
                         <div class="raised-card rounded-2xl p-5 bg-gradient-to-br from-blue-600 to-indigo-700 text-white flex items-center justify-between gap-3">
                             <div>
                                 <p class="text-xs font-medium text-blue-100">Total Murid</p>
@@ -356,7 +372,8 @@
                                     <th class="px-4 py-3">NISN</th>
                                     <th class="px-4 py-3">NAMA MURID</th>
                                     <th class="px-4 py-3">JENIS KELAMIN</th>
-                                    <th class="px-4 py-3">TTL</th>
+                                    <th class="px-4 py-3">TEMPAT LAHIR</th>
+                                    <th class="px-4 py-3">TANGGAL LAHIR</th>
                                     <th class="px-4 py-3">KELAS</th>
                                     <th class="px-4 py-3">STATUS</th>
                                     <th class="px-4 py-3">TAHUN LULUS</th>
@@ -404,7 +421,8 @@
                                     <th class="px-4 py-3">NISN</th>
                                     <th class="px-4 py-3">NAMA MURID</th>
                                     <th class="px-4 py-3">JENIS KELAMIN</th>
-                                    <th class="px-4 py-3">TTL</th>
+                                    <th class="px-4 py-3">TEMPAT LAHIR</th>
+                                    <th class="px-4 py-3">TANGGAL LAHIR</th>
                                     <th class="px-4 py-3">KELAS TERAKHIR</th>
                                     <th class="px-4 py-3">TAHUN LULUS</th>
                                     <th class="px-4 py-3">NAMA AYAH</th>
@@ -460,7 +478,8 @@
                                     <th class="px-4 py-3 text-center">NO</th>
                                     <th class="px-4 py-3">NAMA PTK</th>
                                     <th class="px-4 py-3">JENIS KELAMIN</th>
-                                    <th class="px-4 py-3">TEMPAT TANGGAL LAHIR</th>
+                                    <th class="px-4 py-3">TEMPAT LAHIR</th>
+                                    <th class="px-4 py-3">TANGGAL LAHIR</th>
                                     <th class="px-4 py-3">PENDIDIKAN TERAKHIR</th>
                                     <th class="px-4 py-3">JABATAN</th>
                                     <th class="px-4 py-3">STATUS</th>
@@ -635,6 +654,29 @@
                 </div>
             </div>
 
+            <!-- Latar Belakang Halaman Login Settings -->
+            <div class="px-6 pb-5 pt-3 border-t border-slate-100 space-y-3">
+                <h4 class="text-xs font-bold uppercase tracking-wider text-emerald-800">Latar Belakang Halaman Login</h4>
+                <div class="bg-slate-50 border border-slate-200 rounded-xl p-3 space-y-2.5">
+                    <div class="w-full h-24 rounded-lg bg-emerald-950 border border-dashed border-slate-300 flex items-center justify-center overflow-hidden">
+                        <img id="modal-login-bg-preview" alt="Preview Latar Login" class="hidden w-full h-full object-cover">
+                        <p id="modal-login-bg-fallback" class="text-[11px] text-emerald-100/80 px-3 text-center">Belum ada foto sekolah. Saat ini memakai latar belakang hijau islami bawaan.</p>
+                    </div>
+                    <div class="flex items-center justify-between gap-2">
+                        <p class="text-[11px] text-slate-500">Gunakan foto gedung/halaman sekolah (JPG/PNG, maks. 2 MB)</p>
+                        <div class="flex items-center gap-1.5 shrink-0">
+                            <label class="cursor-pointer px-2.5 py-1.5 rounded-lg bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-semibold">
+                                Pilih Foto
+                                <input type="file" accept="image/*" onchange="uploadLoginBg(event)" class="hidden">
+                            </label>
+                            <button type="button" onclick="resetLoginBg()" class="px-2.5 py-1.5 rounded-lg border border-slate-200 text-slate-600 hover:bg-slate-100 text-xs font-semibold">
+                                Hapus
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
             <div id="admin-users-section" class="hidden px-6 pb-6 pt-3 border-t border-slate-100 space-y-3">
                 <h4 class="text-xs font-bold uppercase tracking-wider text-emerald-800">Kelola Pengguna (Khusus Admin)</h4>
                 <div id="users-list" class="border border-slate-200 rounded-xl divide-y divide-slate-100 overflow-hidden"></div>
@@ -671,17 +713,18 @@
         const STORAGE_KEY = 'edupro_school_data';
         const LOGO_STORAGE_KEY = 'ynbs_school_logo';
         const KOP_STORAGE_KEY = 'ynbs_print_kop';
+        const LOGIN_BG_STORAGE_KEY = 'ynbs_login_bg';
         const DEFAULT_DATA = {
             murid: [
-                { id: 1, nipd: '242501001', nisn: '0151001001', nama: 'Muhammad Farhan', gender: 'Laki-laki', ttl: 'Bekasi, 12 Mei 2015', kelas: '4A', status: 'Aktif', tahun_lulus: '-', nama_ayah: 'Hendra Wijaya', nama_ibu: 'Siti Rahmah' },
-                { id: 2, nipd: '242501002', nisn: '0151001002', nama: 'Aisyah Zahra', gender: 'Perempuan', ttl: 'Bekasi, 04 Agustus 2015', kelas: '4A', status: 'Aktif', tahun_lulus: '-', nama_ayah: 'Budi Santoso', nama_ibu: 'Nurhayati' },
-                { id: 3, nipd: '232401015', nisn: '0131001015', nama: 'Rizky Pratama', gender: 'Laki-laki', ttl: 'Jakarta, 19 Maret 2013', kelas: '6A', status: 'Lulus', tahun_lulus: '2025', nama_ayah: 'Dedi Kurniawan', nama_ibu: 'Yanti Susanti' },
-                { id: 4, nipd: '242501020', nisn: '0161001020', nama: 'Nadia Putri', gender: 'Perempuan', ttl: 'Bekasi, 27 Oktober 2016', kelas: '2A', status: 'Keluar', tahun_lulus: '-', nama_ayah: 'Agus Salim', nama_ibu: 'Rina Marlina' }
+                { id: 1, nipd: '242501001', nisn: '0151001001', nama: 'Muhammad Farhan', gender: 'Laki-laki', tempat_lahir: 'Bekasi', tanggal_lahir: '2015-05-12', kelas: '4A', status: 'Aktif', tahun_lulus: '-', nama_ayah: 'Hendra Wijaya', nama_ibu: 'Siti Rahmah' },
+                { id: 2, nipd: '242501002', nisn: '0151001002', nama: 'Aisyah Zahra', gender: 'Perempuan', tempat_lahir: 'Bekasi', tanggal_lahir: '2015-08-04', kelas: '4A', status: 'Aktif', tahun_lulus: '-', nama_ayah: 'Budi Santoso', nama_ibu: 'Nurhayati' },
+                { id: 3, nipd: '232401015', nisn: '0131001015', nama: 'Rizky Pratama', gender: 'Laki-laki', tempat_lahir: 'Jakarta', tanggal_lahir: '2013-03-19', kelas: '6A', status: 'Lulus', tahun_lulus: '2025', nama_ayah: 'Dedi Kurniawan', nama_ibu: 'Yanti Susanti' },
+                { id: 4, nipd: '242501020', nisn: '0161001020', nama: 'Nadia Putri', gender: 'Perempuan', tempat_lahir: 'Bekasi', tanggal_lahir: '2016-10-27', kelas: '2A', status: 'Keluar', tahun_lulus: '-', nama_ayah: 'Agus Salim', nama_ibu: 'Rina Marlina' }
             ],
             guru: [
-                { id: 1, nama: 'Ust. Taupiq Hidayattulloh, S.Pd., Gr.', jabatan: 'Kepala Sekolah', pendidikan: 'S1 Pendidikan', ttl: 'Bekasi, 10 Januari 1988', gender: 'Laki-laki', tmt_tugas: '2018-07-16', tmt_keluar: '-', status: 'GTY', telp: '0812-3456-7890' },
-                { id: 2, nama: 'Usth. Fatimah Azzahra, S.Pd.', jabatan: 'Guru Kelas 4A', pendidikan: 'S1 PGSD', ttl: 'Bekasi, 22 Februari 1994', gender: 'Perempuan', tmt_tugas: '2020-01-02', tmt_keluar: '-', status: 'GTY', telp: '0813-9876-5432' },
-                { id: 3, nama: 'Ust. Salman Al-Farisi, S.Kom.', jabatan: 'Operator & TIK', pendidikan: 'S1 Sistem Informasi', ttl: 'Jakarta, 05 November 1996', gender: 'Laki-laki', tmt_tugas: '2022-07-01', tmt_keluar: '-', status: 'Honorer', telp: '0857-1122-3344' }
+                { id: 1, nama: 'Ust. Taupiq Hidayattulloh, S.Pd., Gr.', jabatan: 'Kepala Sekolah', pendidikan: 'S1 Pendidikan', tempat_lahir: 'Bekasi', tanggal_lahir: '1988-01-10', gender: 'Laki-laki', tmt_tugas: '2018-07-16', tmt_keluar: '-', status: 'GTY', telp: '0812-3456-7890' },
+                { id: 2, nama: 'Usth. Fatimah Azzahra, S.Pd.', jabatan: 'Guru Kelas 4A', pendidikan: 'S1 PGSD', tempat_lahir: 'Bekasi', tanggal_lahir: '1994-02-22', gender: 'Perempuan', tmt_tugas: '2020-01-02', tmt_keluar: '-', status: 'GTY', telp: '0813-9876-5432' },
+                { id: 3, nama: 'Ust. Salman Al-Farisi, S.Kom.', jabatan: 'Operator & TIK', pendidikan: 'S1 Sistem Informasi', tempat_lahir: 'Jakarta', tanggal_lahir: '1996-11-05', gender: 'Laki-laki', tmt_tugas: '2022-07-01', tmt_keluar: '-', status: 'Honorer', telp: '0857-1122-3344' }
             ],
             sapras: [
                 { id: 1, kode: 'SPR-001', nama: 'Proyektor LCD Ruang Kelas', kategori: 'Elektronik', jumlah: 6, lokasi: 'Gedung A', tgl_pengadaan: '2023-07-15', kondisi: 'Baik' },
@@ -715,18 +758,81 @@
                 .replace(/'/g, '&#39;');
         }
 
+        const BULAN_ID = ['Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni', 'Juli', 'Agustus', 'September', 'Oktober', 'November', 'Desember'];
+
+        function excelSerialToISO(serial) {
+            const num = Number(serial);
+            if (!Number.isFinite(num) || num < 1000 || num > 100000) return null;
+            const utcDays = Math.floor(num - 25569);
+            const date = new Date(utcDays * 86400 * 1000);
+            if (isNaN(date.getTime())) return null;
+            const y = date.getUTCFullYear();
+            const m = String(date.getUTCMonth() + 1).padStart(2, '0');
+            const d = String(date.getUTCDate()).padStart(2, '0');
+            return `${y}-${m}-${d}`;
+        }
+
+        function formatTanggalDDMMMMYYYY(val) {
+            if (!val || val === '-') return '-';
+            const str = String(val).trim();
+            if (/^\d{4,6}(\.\d+)?$/.test(str)) {
+                const iso = excelSerialToISO(str);
+                if (iso) return formatTanggalDDMMMMYYYY(iso);
+            }
+            const isoMatch = str.match(/^(\d{4})-(\d{1,2})-(\d{1,2})$/);
+            if (isoMatch) {
+                const y = isoMatch[1];
+                const m = parseInt(isoMatch[2], 10);
+                const d = String(parseInt(isoMatch[3], 10)).padStart(2, '0');
+                if (m >= 1 && m <= 12) return `${d} ${BULAN_ID[m - 1]} ${y}`;
+            }
+            const parsed = new Date(str);
+            if (!isNaN(parsed.getTime())) {
+                const d = String(parsed.getDate()).padStart(2, '0');
+                return `${d} ${BULAN_ID[parsed.getMonth()]} ${parsed.getFullYear()}`;
+            }
+            return str;
+        }
+
+        function splitTTL(ttl) {
+            if (!ttl || typeof ttl !== 'string') return { tempat: '', tanggal: '' };
+            const idx = ttl.indexOf(',');
+            if (idx === -1) return { tempat: ttl.trim(), tanggal: '' };
+            return {
+                tempat: ttl.slice(0, idx).trim(),
+                tanggal: ttl.slice(idx + 1).trim()
+            };
+        }
+
+        function getMuridTempatLahir(m) {
+            if (m.tempat_lahir) return m.tempat_lahir;
+            return splitTTL(m.ttl).tempat;
+        }
+
+        function getMuridTanggalLahir(m) {
+            if (m.tanggal_lahir) return m.tanggal_lahir;
+            return splitTTL(m.ttl).tanggal;
+        }
+
+        function getGuruTempatLahir(g) {
+            if (g.tempat_lahir) return g.tempat_lahir;
+            return splitTTL(g.ttl).tempat;
+        }
+
+        function getGuruTanggalLahir(g) {
+            if (g.tanggal_lahir) return g.tanggal_lahir;
+            return splitTTL(g.ttl).tanggal;
+        }
+
         let appData = loadSchoolData();
-        let currentModalType = 'murid';
-        let editingId = null;
-        let currentGuruPhoto = '';
         let schoolLogoData = localStorage.getItem(LOGO_STORAGE_KEY) || null;
         let kopImageData = localStorage.getItem(KOP_STORAGE_KEY) || null;
+        let loginBgData = localStorage.getItem(LOGIN_BG_STORAGE_KEY) || null;
+        let currentModalType = null;
+        let editingId = null;
+        let currentGuruPhoto = '';
 
         function applySchoolLogo() {
-            const storedLogo = localStorage.getItem(LOGO_STORAGE_KEY);
-            if (storedLogo) {
-                schoolLogoData = storedLogo;
-            }
             const targets = [
                 { img: 'login-logo-img', fallback: 'login-logo-fallback' },
                 { img: 'sidebar-logo-img', fallback: 'sidebar-logo-fallback' },
@@ -827,6 +933,68 @@
             showToast('Kop surat cetak dikembalikan ke teks bawaan', 'info');
         }
 
+        function applyLoginBg() {
+            const loginScreen = document.getElementById('login-screen');
+            const imgEl = document.getElementById('modal-login-bg-preview');
+            const fbEl = document.getElementById('modal-login-bg-fallback');
+
+            if (loginScreen) {
+                if (loginBgData) {
+                    loginScreen.style.backgroundImage = `linear-gradient(145deg, rgba(2, 44, 34, 0.72) 0%, rgba(6, 95, 70, 0.62) 52%, rgba(15, 118, 110, 0.72) 100%), url("${loginBgData}")`;
+                    loginScreen.style.backgroundSize = 'cover';
+                    loginScreen.style.backgroundPosition = 'center';
+                    loginScreen.style.backgroundRepeat = 'no-repeat';
+                } else {
+                    loginScreen.style.backgroundImage = '';
+                    loginScreen.style.backgroundSize = '';
+                    loginScreen.style.backgroundPosition = '';
+                    loginScreen.style.backgroundRepeat = '';
+                }
+            }
+
+            if (imgEl && fbEl) {
+                if (loginBgData) {
+                    imgEl.src = loginBgData;
+                    imgEl.classList.remove('hidden');
+                    fbEl.classList.add('hidden');
+                } else {
+                    imgEl.removeAttribute('src');
+                    imgEl.classList.add('hidden');
+                    fbEl.classList.remove('hidden');
+                }
+            }
+        }
+
+        function uploadLoginBg(event) {
+            const file = event.target.files?.[0];
+            if (!file) return;
+            if (file.size > 2 * 1024 * 1024) {
+                showToast('Ukuran foto latar login maksimal 2 MB', 'danger');
+                event.target.value = '';
+                return;
+            }
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                loginBgData = e.target.result;
+                try {
+                    localStorage.setItem(LOGIN_BG_STORAGE_KEY, loginBgData);
+                    showToast('Latar belakang halaman login berhasil diperbarui');
+                } catch (err) {
+                    showToast('Foto tampil di sesi ini, namun gagal disimpan permanen (kuota penuh)', 'info');
+                }
+                applyLoginBg();
+            };
+            reader.readAsDataURL(file);
+            event.target.value = '';
+        }
+
+        function resetLoginBg() {
+            loginBgData = null;
+            localStorage.removeItem(LOGIN_BG_STORAGE_KEY);
+            applyLoginBg();
+            showToast('Latar belakang login dikembalikan ke bawaan', 'info');
+        }
+
         // --- 2B. MULTI-USER AUTHENTICATION ---
         const USERS_STORAGE_KEY = 'ynbs_users_v1';
         const ACTIVE_USER_KEY = 'ynbs_active_user_v1';
@@ -896,6 +1064,7 @@
             if (loggedIn) syncUserBadge();
             applySchoolLogo();
             applyKopPreview();
+            applyLoginBg();
             lucide.createIcons();
         }
 
@@ -997,6 +1166,7 @@
 
             applySchoolLogo();
             applyKopPreview();
+            applyLoginBg();
             const overlay = document.getElementById('account-overlay');
             overlay.classList.remove('hidden');
             overlay.classList.add('flex');
@@ -1189,31 +1359,6 @@
             }) + ' • ' + now.toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' }) + ' WIB';
         }
 
-        function formatIndonesianDate(value) {
-            if (!value || value === '-') return '-';
-
-            const text = String(value).trim();
-            let date;
-
-            if (/^\d{4}-\d{2}-\d{2}$/.test(text)) {
-                const [year, month, day] = text.split('-').map(Number);
-                date = new Date(year, month - 1, day);
-            } else if (/^\d{2}\/\d{2}\/\d{4}$/.test(text)) {
-                const [day, month, year] = text.split('/').map(Number);
-                date = new Date(year, month - 1, day);
-            } else {
-                return text;
-            }
-
-            if (Number.isNaN(date.getTime())) return text;
-
-            return date.toLocaleDateString('id-ID', {
-                day: '2-digit',
-                month: 'long',
-                year: 'numeric'
-            });
-        }
-
         function showToast(message, type = 'success') {
             const container = document.getElementById('toast-container');
             if (!container) return;
@@ -1250,13 +1395,17 @@
             const baikCount = appData.sapras.filter(s => s.kondisi === 'Baik').length;
             const baikPercent = totalSapras > 0 ? Math.round((baikCount / totalSapras) * 100) : 0;
 
-            document.getElementById('stat-murid').textContent = totalMurid;
-            document.getElementById('stat-murid-aktif').textContent = muridAktif;
-            document.getElementById('stat-murid-lulus').textContent = muridLulus;
-            document.getElementById('stat-murid-keluar').textContent = muridKeluar;
-            document.getElementById('stat-guru').textContent = totalGuru;
-            document.getElementById('stat-sapras').textContent = totalSapras;
-            document.getElementById('stat-sapras-baik').textContent = `${baikPercent}%`;
+            const setStat = (id, val) => {
+                const el = document.getElementById(id);
+                if (el) el.textContent = val;
+            };
+            setStat('stat-murid', totalMurid);
+            setStat('stat-murid-aktif', muridAktif);
+            setStat('stat-murid-lulus', muridLulus);
+            setStat('stat-murid-keluar', muridKeluar);
+            setStat('stat-guru', totalGuru);
+            setStat('stat-sapras', totalSapras);
+            setStat('stat-sapras-baik', `${baikPercent}%`);
 
             const muridListEl = document.getElementById('dashboard-murid-list');
             const latestMurid = appData.murid.slice(-4).reverse();
@@ -1328,17 +1477,23 @@
             const statusFilter = document.getElementById('filter-status-murid').value;
             const tbody = document.getElementById('table-murid');
 
-            const filtered = appData.murid.filter(m =>
-                ((m.nama || '').toLowerCase().includes(q) ||
+            const filtered = appData.murid.filter(m => {
+                const tempat = getMuridTempatLahir(m);
+                const tglFormatted = formatTanggalDDMMMMYYYY(getMuridTanggalLahir(m));
+                return ((m.nama || '').toLowerCase().includes(q) ||
                  (m.nisn || '').toLowerCase().includes(q) ||
                  (m.nipd || '').toLowerCase().includes(q) ||
+                 tempat.toLowerCase().includes(q) ||
+                 tglFormatted.toLowerCase().includes(q) ||
                  (m.nama_ayah || '').toLowerCase().includes(q) ||
                  (m.nama_ibu || '').toLowerCase().includes(q)) &&
                 (kelasFilter === '' || m.kelas === kelasFilter) &&
-                (statusFilter === '' || m.status === statusFilter)
-            );
+                (statusFilter === '' || m.status === statusFilter);
+            });
 
             tbody.innerHTML = filtered.length ? filtered.map((m, idx) => {
+                const tempat = getMuridTempatLahir(m) || '-';
+                const tgl = formatTanggalDDMMMMYYYY(getMuridTanggalLahir(m));
                 const statusBadge = m.status === 'Aktif'
                     ? 'bg-emerald-50 text-emerald-700'
                     : m.status === 'Lulus'
@@ -1351,7 +1506,8 @@
                     <td class="px-4 py-3.5 font-mono text-xs text-slate-600 whitespace-nowrap">${escapeHtml(m.nisn || '-')}</td>
                     <td class="px-4 py-3.5 font-semibold text-slate-900 whitespace-nowrap">${escapeHtml(m.nama || '-')}</td>
                     <td class="px-4 py-3.5 text-slate-600 whitespace-nowrap">${escapeHtml(m.gender || '-')}</td>
-                    <td class="px-4 py-3.5 text-slate-600 whitespace-nowrap">${escapeHtml(m.ttl || '-')}</td>
+                    <td class="px-4 py-3.5 text-slate-600 whitespace-nowrap">${escapeHtml(tempat)}</td>
+                    <td class="px-4 py-3.5 text-slate-600 whitespace-nowrap">${escapeHtml(tgl)}</td>
                     <td class="px-4 py-3.5 whitespace-nowrap"><span class="px-2.5 py-1 bg-emerald-50 text-emerald-800 rounded-lg text-xs font-medium">${escapeHtml(m.kelas || '-')}</span></td>
                     <td class="px-4 py-3.5 whitespace-nowrap">
                         <span class="px-2.5 py-1 rounded-full text-xs font-medium ${statusBadge}">
@@ -1370,7 +1526,7 @@
                         </button>
                     </td>
                 </tr>
-            `;}).join('') : `<tr><td colspan="12" class="px-6 py-8 text-center text-slate-400">Tidak ada data murid ditemukan.</td></tr>`;
+            `;}).join('') : `<tr><td colspan="13" class="px-6 py-8 text-center text-slate-400">Tidak ada data murid ditemukan.</td></tr>`;
             lucide.createIcons();
         }
 
@@ -1386,23 +1542,30 @@
 
             tahunSelect.innerHTML = `<option value="">Semua Tahun Lulus</option>` + years.map(y => `<option value="${y}" ${currentTahun === y ? 'selected' : ''}>Tahun ${y}</option>`).join('');
 
-            const filtered = lulusData.filter(m =>
-                ((m.nama || '').toLowerCase().includes(q) ||
+            const filtered = lulusData.filter(m => {
+                const tempat = getMuridTempatLahir(m);
+                const tglFormatted = formatTanggalDDMMMMYYYY(getMuridTanggalLahir(m));
+                return ((m.nama || '').toLowerCase().includes(q) ||
                  (m.nisn || '').toLowerCase().includes(q) ||
                  (m.nipd || '').toLowerCase().includes(q) ||
-                 (m.ttl || '').toLowerCase().includes(q) ||
+                 tempat.toLowerCase().includes(q) ||
+                 tglFormatted.toLowerCase().includes(q) ||
                  (m.tahun_lulus || '').toLowerCase().includes(q)) &&
-                (currentTahun === '' || (m.tahun_lulus || '') === currentTahun)
-            );
+                (currentTahun === '' || (m.tahun_lulus || '') === currentTahun);
+            });
 
-            tbody.innerHTML = filtered.length ? filtered.map((m, idx) => `
+            tbody.innerHTML = filtered.length ? filtered.map((m, idx) => {
+                const tempat = getMuridTempatLahir(m) || '-';
+                const tgl = formatTanggalDDMMMMYYYY(getMuridTanggalLahir(m));
+                return `
                 <tr class="hover:bg-sky-50/40 transition-colors">
                     <td class="px-4 py-3.5 text-center font-medium text-slate-500">${idx + 1}</td>
                     <td class="px-4 py-3.5 font-mono text-xs text-slate-600 whitespace-nowrap">${escapeHtml(m.nipd || '-')}</td>
                     <td class="px-4 py-3.5 font-mono text-xs text-slate-600 whitespace-nowrap">${escapeHtml(m.nisn || '-')}</td>
                     <td class="px-4 py-3.5 font-semibold text-slate-900 whitespace-nowrap">${escapeHtml(m.nama || '-')}</td>
                     <td class="px-4 py-3.5 text-slate-600 whitespace-nowrap">${escapeHtml(m.gender || '-')}</td>
-                    <td class="px-4 py-3.5 text-slate-600 whitespace-nowrap">${escapeHtml(m.ttl || '-')}</td>
+                    <td class="px-4 py-3.5 text-slate-600 whitespace-nowrap">${escapeHtml(tempat)}</td>
+                    <td class="px-4 py-3.5 text-slate-600 whitespace-nowrap">${escapeHtml(tgl)}</td>
                     <td class="px-4 py-3.5 whitespace-nowrap"><span class="px-2.5 py-1 bg-slate-100 text-slate-700 rounded-lg text-xs font-medium">${escapeHtml(m.kelas || '-')}</span></td>
                     <td class="px-4 py-3.5 whitespace-nowrap"><span class="px-2.5 py-1 rounded-full text-xs font-bold bg-sky-100 text-sky-800">${escapeHtml(m.tahun_lulus || '-')}</span></td>
                     <td class="px-4 py-3.5 text-slate-600 whitespace-nowrap">${escapeHtml(m.nama_ayah || '-')}</td>
@@ -1416,7 +1579,7 @@
                         </button>
                     </td>
                 </tr>
-            `).join('') : `<tr><td colspan="11" class="px-6 py-8 text-center text-slate-400">Belum ada data murid lulus.</td></tr>`;
+            `;}).join('') : `<tr><td colspan="12" class="px-6 py-8 text-center text-slate-400">Belum ada data murid lulus.</td></tr>`;
             lucide.createIcons();
         }
 
@@ -1425,27 +1588,37 @@
             const statusFilter = document.getElementById('filter-status-guru').value;
             const tbody = document.getElementById('table-guru');
 
-            const filtered = appData.guru.filter(g =>
-                ((g.nama || '').toLowerCase().includes(q) ||
+            const filtered = appData.guru.filter(g => {
+                const tempat = getGuruTempatLahir(g);
+                const tglFormatted = formatTanggalDDMMMMYYYY(getGuruTanggalLahir(g));
+                return ((g.nama || '').toLowerCase().includes(q) ||
                 (g.jabatan || '').toLowerCase().includes(q) ||
                 (g.pendidikan || '').toLowerCase().includes(q) ||
+                tempat.toLowerCase().includes(q) ||
+                tglFormatted.toLowerCase().includes(q) ||
                 (g.telp || '').toLowerCase().includes(q)) &&
-                (statusFilter === '' || g.status === statusFilter)
-            );
+                (statusFilter === '' || g.status === statusFilter);
+            });
 
-            tbody.innerHTML = filtered.length ? filtered.map((g, idx) => `
+            tbody.innerHTML = filtered.length ? filtered.map((g, idx) => {
+                const tempat = getGuruTempatLahir(g) || '-';
+                const tglLahir = formatTanggalDDMMMMYYYY(getGuruTanggalLahir(g));
+                const tmtTugas = formatTanggalDDMMMMYYYY(g.tmt_tugas);
+                const tmtKeluar = formatTanggalDDMMMMYYYY(g.tmt_keluar);
+                return `
                 <tr class="hover:bg-emerald-50/40 transition-colors">
                     <td class="px-4 py-3.5 text-center font-medium text-slate-500">${idx + 1}</td>
                     <td class="px-4 py-3.5 font-semibold text-slate-900 whitespace-nowrap">${escapeHtml(g.nama || '-')}</td>
                     <td class="px-4 py-3.5 text-slate-600 whitespace-nowrap">${escapeHtml(g.gender || '-')}</td>
-                    <td class="px-4 py-3.5 text-slate-600 whitespace-nowrap">${escapeHtml(g.ttl || '-')}</td>
+                    <td class="px-4 py-3.5 text-slate-600 whitespace-nowrap">${escapeHtml(tempat)}</td>
+                    <td class="px-4 py-3.5 text-slate-600 whitespace-nowrap">${escapeHtml(tglLahir)}</td>
                     <td class="px-4 py-3.5 text-slate-700 whitespace-nowrap">${escapeHtml(g.pendidikan || '-')}</td>
                     <td class="px-4 py-3.5 text-slate-700 whitespace-nowrap">${escapeHtml(g.jabatan || g.mapel || '-')}</td>
                     <td class="px-4 py-3.5 whitespace-nowrap">
                         <span class="px-2.5 py-1 rounded-full text-xs font-medium bg-emerald-50 text-emerald-700">${escapeHtml(g.status || '-')}</span>
                     </td>
-                    <td class="px-4 py-3.5 text-slate-600 whitespace-nowrap">${escapeHtml(formatIndonesianDate(g.tmt_tugas))}</td>
-                    <td class="px-4 py-3.5 text-slate-600 whitespace-nowrap">${escapeHtml(formatIndonesianDate(g.tmt_keluar))}</td>
+                    <td class="px-4 py-3.5 text-slate-600 whitespace-nowrap">${escapeHtml(tmtTugas)}</td>
+                    <td class="px-4 py-3.5 text-slate-600 whitespace-nowrap">${escapeHtml(tmtKeluar)}</td>
                     <td class="px-4 py-3.5 text-slate-600 whitespace-nowrap">${escapeHtml(g.telp || '-')}</td>
                     <td class="px-4 py-3.5 text-center whitespace-nowrap no-print">
                         ${g.foto
@@ -1462,7 +1635,7 @@
                         </button>
                     </td>
                 </tr>
-            `).join('') : `<tr><td colspan="12" class="px-6 py-8 text-center text-slate-400">Tidak ada data PTK ditemukan.</td></tr>`;
+            `;}).join('') : `<tr><td colspan="13" class="px-6 py-8 text-center text-slate-400">Tidak ada data PTK ditemukan.</td></tr>`;
             lucide.createIcons();
         }
 
@@ -1489,7 +1662,7 @@
                         <td class="px-6 py-4"><span class="px-2.5 py-1 bg-slate-100 text-slate-700 rounded-lg text-xs font-medium">${escapeHtml(s.kategori)}</span></td>
                         <td class="px-6 py-4 text-slate-700">${escapeHtml(s.jumlah)}</td>
                         <td class="px-6 py-4 text-slate-600">${escapeHtml(s.lokasi)}</td>
-                        <td class="px-6 py-4 text-slate-600 whitespace-nowrap">${escapeHtml(formatIndonesianDate(s.tgl_pengadaan))}</td>
+                        <td class="px-6 py-4 text-slate-600 whitespace-nowrap">${escapeHtml(s.tgl_pengadaan || '-')}</td>
                         <td class="px-6 py-4"><span class="px-2.5 py-1 rounded-full text-xs font-medium ${badgeCls}">${escapeHtml(s.kondisi)}</span></td>
                         <td class="px-6 py-4 text-right space-x-1 whitespace-nowrap no-print">
                             <button onclick="openModal('sapras', ${s.id})" class="p-1.5 text-slate-400 hover:text-primary-600 hover:bg-primary-50 rounded-lg transition-colors" title="Edit">
@@ -1518,12 +1691,13 @@
                     'NO': i + 1,
                     'NAMA PTK': g.nama || '',
                     'JENIS KELAMIN': g.gender || '',
-                    'TEMPAT TANGGAL LAHIR': g.ttl || '',
+                    'TEMPAT LAHIR': getGuruTempatLahir(g) || '',
+                    'TANGGAL LAHIR': formatTanggalDDMMMMYYYY(getGuruTanggalLahir(g)),
                     'PENDIDIKAN TERAKHIR': g.pendidikan || '',
                     'JABATAN': g.jabatan || g.mapel || '',
                     'STATUS': g.status || '',
-                    'TMT TUGAS': g.tmt_tugas ? formatIndonesianDate(g.tmt_tugas) : '-',
-                    'TMT KELUAR': g.tmt_keluar ? formatIndonesianDate(g.tmt_keluar) : '-',
+                    'TMT TUGAS': formatTanggalDDMMMMYYYY(g.tmt_tugas),
+                    'TMT KELUAR': formatTanggalDDMMMMYYYY(g.tmt_keluar),
                     'NOMOR TLPN': g.telp || '',
                     'PHOTO': g.foto ? 'Ada' : 'Tidak Ada'
                 }));
@@ -1534,7 +1708,8 @@
                     'NISN': m.nisn || '',
                     'NAMA MURID': m.nama || '',
                     'JENIS KELAMIN': m.gender || '',
-                    'TTL': m.ttl || '',
+                    'TEMPAT LAHIR': getMuridTempatLahir(m) || '',
+                    'TANGGAL LAHIR': formatTanggalDDMMMMYYYY(getMuridTanggalLahir(m)),
                     'KELAS': m.kelas || '',
                     'STATUS': m.status || '',
                     'TAHUN LULUS': m.status === 'Lulus' ? (m.tahun_lulus || '') : '-',
@@ -1549,7 +1724,7 @@
                     'KATEGORI': s.kategori || '',
                     'JUMLAH': s.jumlah || 0,
                     'LOKASI': s.lokasi || '',
-                    'TGL PENGADAAN': s.tgl_pengadaan ? formatIndonesianDate(s.tgl_pengadaan) : '-',
+                    'TGL PENGADAAN': s.tgl_pengadaan || '',
                     'KONDISI': s.kondisi || ''
                 }));
             }
@@ -1570,7 +1745,7 @@
                     const data = new Uint8Array(e.target.result);
                     const wb = XLSX.read(data, { type: 'array' });
                     const ws = wb.Sheets[wb.SheetNames[0]];
-                    const json = XLSX.utils.sheet_to_json(ws, { defval: '' });
+                    const json = XLSX.utils.sheet_to_json(ws, { defval: '', raw: false });
                     if (!json.length) {
                         showToast('File Excel kosong atau tidak valid', 'danger');
                         return;
@@ -1581,10 +1756,15 @@
                             obj.nama = String(row['NAMA PTK'] || row['nama'] || '');
                             obj.jabatan = String(row['JABATAN'] || row['jabatan'] || '');
                             obj.pendidikan = String(row['PENDIDIKAN TERAKHIR'] || row['PENDIDIKAN'] || row['pendidikan'] || '');
-                            obj.ttl = String(row['TTL'] || row['ttl'] || '');
+                            const legacyTtl = splitTTL(String(row['TTL'] || row['TEMPAT TANGGAL LAHIR'] || row['ttl'] || ''));
+                            obj.tempat_lahir = String(row['TEMPAT LAHIR'] || row['tempat_lahir'] || legacyTtl.tempat || '');
+                            const rawTglLahir = String(row['TANGGAL LAHIR'] || row['tanggal_lahir'] || legacyTtl.tanggal || '').trim();
+                            obj.tanggal_lahir = (/^\d{4,6}(\.\d+)?$/.test(rawTglLahir) && excelSerialToISO(rawTglLahir)) ? excelSerialToISO(rawTglLahir) : rawTglLahir;
                             obj.gender = String(row['JENIS KELAMIN'] || row['gender'] || 'Laki-laki');
-                            obj.tmt_tugas = String(row['TMT TUGAS'] || row['tmt_tugas'] || '');
-                            obj.tmt_keluar = String(row['TMT KELUAR'] || row['tmt_keluar'] || '-');
+                            const rawTmtTugas = String(row['TMT TUGAS'] || row['tmt_tugas'] || '').trim();
+                            obj.tmt_tugas = (/^\d{4,6}(\.\d+)?$/.test(rawTmtTugas) && excelSerialToISO(rawTmtTugas)) ? excelSerialToISO(rawTmtTugas) : rawTmtTugas;
+                            const rawTmtKeluar = String(row['TMT KELUAR'] || row['tmt_keluar'] || '-').trim();
+                            obj.tmt_keluar = (/^\d{4,6}(\.\d+)?$/.test(rawTmtKeluar) && excelSerialToISO(rawTmtKeluar)) ? excelSerialToISO(rawTmtKeluar) : (rawTmtKeluar || '-');
                             obj.status = String(row['STATUS'] || row['status'] || 'GTY');
                             obj.telp = String(row['NOMOR TLPN'] || row['telp'] || '');
                         } else if (type === 'murid') {
@@ -1592,7 +1772,10 @@
                             obj.nisn = String(row['NISN'] || row['nisn'] || '');
                             obj.nama = String(row['NAMA MURID'] || row['NAMA LENGKAP'] || row['nama'] || '');
                             obj.gender = String(row['JENIS KELAMIN'] || row['gender'] || 'Laki-laki');
-                            obj.ttl = String(row['TTL'] || row['ttl'] || '');
+                            const legacyTtl = splitTTL(String(row['TTL'] || row['ttl'] || ''));
+                            obj.tempat_lahir = String(row['TEMPAT LAHIR'] || row['tempat_lahir'] || legacyTtl.tempat || '');
+                            const rawTgl = String(row['TANGGAL LAHIR'] || row['tanggal_lahir'] || legacyTtl.tanggal || '').trim();
+                            obj.tanggal_lahir = (/^\d{4,6}(\.\d+)?$/.test(rawTgl) && excelSerialToISO(rawTgl)) ? excelSerialToISO(rawTgl) : rawTgl;
                             obj.kelas = String(row['KELAS'] || row['kelas'] || '1A');
                             obj.status = String(row['STATUS'] || row['status'] || 'Aktif');
                             obj.tahun_lulus = String(row['TAHUN LULUS'] || row['tahun_lulus'] || '-');
@@ -1738,10 +1921,10 @@
                 titleEl.textContent = id ? 'Edit Data Murid' : (forceLulus ? 'Tambah Murid Lulus' : 'Tambah Murid Baru');
                 fieldsContainer.innerHTML = `
                     <div class="grid grid-cols-2 gap-3">
-                        <div><label class="${labelCls}">NIPD</label><input required name="nipd" value="${item.nipd || ''}" class="${inputCls}" placeholder="Contoh: 242501001"></div>
-                        <div><label class="${labelCls}">NISN</label><input required name="nisn" value="${item.nisn || ''}" class="${inputCls}" placeholder="Contoh: 0151234567"></div>
+                        <div><label class="${labelCls}">NIPD</label><input name="nipd" value="${escapeHtml(item.nipd || '')}" class="${inputCls}" placeholder="242501001"></div>
+                        <div><label class="${labelCls}">NISN</label><input required name="nisn" value="${escapeHtml(item.nisn || '')}" class="${inputCls}" placeholder="0151001001"></div>
                     </div>
-                    <div><label class="${labelCls}">Nama Murid</label><input required name="nama" value="${item.nama || ''}" class="${inputCls}" placeholder="Masukkan nama lengkap murid"></div>
+                    <div><label class="${labelCls}">Nama Murid</label><input required name="nama" value="${escapeHtml(item.nama || '')}" class="${inputCls}" placeholder="Nama lengkap murid"></div>
                     <div class="grid grid-cols-2 gap-3">
                         <div><label class="${labelCls}">Jenis Kelamin</label>
                             <select name="gender" class="${inputCls}">
@@ -1751,58 +1934,35 @@
                         </div>
                         <div><label class="${labelCls}">Kelas</label>
                             <select name="kelas" class="${inputCls}">
-                                ${['1A','2A','3A','4A','5A','6A'].map(k => `<option value="${k}" ${(forceLulus && !id ? '6A' : item.kelas) === k ? 'selected' : ''}>Kelas ${k}</option>`).join('')}
+                                ${['1A','2A','3A','4A','5A','6A'].map(k => `<option value="${k}" ${item.kelas === k ? 'selected' : ''}>${k}</option>`).join('')}
                             </select>
                         </div>
                     </div>
-                    <div><label class="${labelCls}">Tempat, Tanggal Lahir (TTL)</label><input required name="ttl" value="${item.ttl || ''}" class="${inputCls}" placeholder="Contoh: Bekasi, 14 Mei 2015"></div>
+                    <div class="grid grid-cols-2 gap-3">
+                        <div><label class="${labelCls}">Tempat Lahir</label><input required name="tempat_lahir" value="${escapeHtml(getMuridTempatLahir(item))}" class="${inputCls}" placeholder="Contoh: Bekasi"></div>
+                        <div><label class="${labelCls}">Tanggal Lahir</label><input required type="date" name="tanggal_lahir" value="${/^\d{4}-\d{2}-\d{2}$/.test(getMuridTanggalLahir(item)) ? getMuridTanggalLahir(item) : ''}" class="${inputCls}"></div>
+                    </div>
                     <div class="grid grid-cols-2 gap-3">
                         <div><label class="${labelCls}">Status</label>
                             <select name="status" class="${inputCls}">
-                                <option value="Aktif" ${defaultStatus === 'Aktif' ? 'selected' : ''}>Aktif</option>
-                                <option value="Lulus" ${defaultStatus === 'Lulus' ? 'selected' : ''}>Lulus</option>
-                                <option value="Keluar" ${defaultStatus === 'Keluar' ? 'selected' : ''}>Keluar</option>
+                                ${['Aktif','Lulus','Keluar'].map(s => `<option value="${s}" ${defaultStatus === s ? 'selected' : ''}>${s}</option>`).join('')}
                             </select>
                         </div>
-                        <div><label class="${labelCls}">Tahun Lulus</label><input name="tahun_lulus" value="${item.tahun_lulus && item.tahun_lulus !== '-' ? item.tahun_lulus : (forceLulus ? new Date().getFullYear() : '')}" class="${inputCls}" placeholder="Contoh: 2025"></div>
+                        <div><label class="${labelCls}">Tahun Lulus (jika Lulus)</label><input name="tahun_lulus" value="${escapeHtml(item.tahun_lulus && item.tahun_lulus !== '-' ? item.tahun_lulus : '')}" class="${inputCls}" placeholder="Contoh: 2025"></div>
                     </div>
                     <div class="grid grid-cols-2 gap-3">
-                        <div><label class="${labelCls}">Nama Ayah</label><input required name="nama_ayah" value="${item.nama_ayah || ''}" class="${inputCls}" placeholder="Nama ayah kandung"></div>
-                        <div><label class="${labelCls}">Nama Ibu</label><input required name="nama_ibu" value="${item.nama_ibu || ''}" class="${inputCls}" placeholder="Nama ibu kandung"></div>
+                        <div><label class="${labelCls}">Nama Ayah</label><input name="nama_ayah" value="${escapeHtml(item.nama_ayah || '')}" class="${inputCls}"></div>
+                        <div><label class="${labelCls}">Nama Ibu</label><input name="nama_ibu" value="${escapeHtml(item.nama_ibu || '')}" class="${inputCls}"></div>
                     </div>
                 `;
             } else if (type === 'guru') {
                 currentGuruPhoto = item.foto || '';
+                const tglLahirVal = getGuruTanggalLahir(item);
+                const tmtTugasVal = item.tmt_tugas && item.tmt_tugas !== '-' ? item.tmt_tugas : '';
+                const tmtKeluarVal = item.tmt_keluar && item.tmt_keluar !== '-' ? item.tmt_keluar : '';
                 titleEl.textContent = id ? 'Edit Data PTK' : 'Tambah Data PTK';
                 fieldsContainer.innerHTML = `
-                    <div class="flex items-center gap-4 bg-slate-50 border border-slate-200 rounded-xl p-3">
-                        <div class="w-16 h-16 rounded-full bg-white border border-slate-200 flex items-center justify-center overflow-hidden shrink-0">
-                            <img id="guru-photo-preview" src="${currentGuruPhoto}" alt="Foto PTK" class="${currentGuruPhoto ? '' : 'hidden'} w-full h-full object-cover">
-                            <i id="guru-photo-fallback" data-lucide="user" class="${currentGuruPhoto ? 'hidden' : ''} w-7 h-7 text-slate-400"></i>
-                        </div>
-                        <div class="flex-1 min-w-0">
-                            <label class="${labelCls}">Foto PTK (Opsional)</label>
-                            <div class="flex flex-wrap items-center gap-2">
-                                <label class="cursor-pointer px-3 py-1.5 rounded-lg bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-semibold">
-                                    Pilih Foto
-                                    <input type="file" accept="image/*" onchange="uploadGuruPhoto(event)" class="hidden">
-                                </label>
-                                <button type="button" onclick="clearGuruPhoto()" class="px-3 py-1.5 rounded-lg border border-slate-200 text-slate-600 hover:bg-slate-100 text-xs font-semibold">
-                                    Hapus Foto
-                                </button>
-                            </div>
-                            <p class="text-[11px] text-slate-500 mt-1">Format JPG/PNG/WEBP, maks. 1 MB.</p>
-                        </div>
-                    </div>
-                    <div><label class="${labelCls}">Nama PTK</label><input required name="nama" value="${item.nama || ''}" class="${inputCls}" placeholder="Contoh: Ust. Ahmad, S.Pd.I"></div>
-                    <div class="grid grid-cols-2 gap-3">
-                        <div><label class="${labelCls}">Jabatan</label><input required name="jabatan" value="${item.jabatan || item.mapel || ''}" class="${inputCls}" placeholder="Contoh: Guru Kelas / TU"></div>
-                        <div><label class="${labelCls}">Pendidikan Terakhir</label>
-                            <select name="pendidikan" class="${inputCls}">
-                                ${['SMA/SMK','D3','S1','S2','S3'].map(p => `<option value="${p}" ${(item.pendidikan || '').startsWith(p) ? 'selected' : ''}>${p}</option>`).join('')}
-                            </select>
-                        </div>
-                    </div>
+                    <div><label class="${labelCls}">Nama PTK</label><input required name="nama" value="${escapeHtml(item.nama || '')}" class="${inputCls}" placeholder="Nama lengkap & gelar"></div>
                     <div class="grid grid-cols-2 gap-3">
                         <div><label class="${labelCls}">Jenis Kelamin</label>
                             <select name="gender" class="${inputCls}">
@@ -1810,19 +1970,37 @@
                                 <option value="Perempuan" ${item.gender === 'Perempuan' ? 'selected' : ''}>Perempuan</option>
                             </select>
                         </div>
-                        <div><label class="${labelCls}">Tempat, Tanggal Lahir (TTL)</label><input required name="ttl" value="${item.ttl || ''}" class="${inputCls}" placeholder="Contoh: Bekasi, 12 April 1990"></div>
+                        <div><label class="${labelCls}">Pendidikan Terakhir</label><input name="pendidikan" value="${escapeHtml(item.pendidikan || '')}" class="${inputCls}" placeholder="Contoh: S1 PGSD"></div>
                     </div>
                     <div class="grid grid-cols-2 gap-3">
+                        <div><label class="${labelCls}">Tempat Lahir</label><input required name="tempat_lahir" value="${escapeHtml(getGuruTempatLahir(item))}" class="${inputCls}" placeholder="Contoh: Bekasi"></div>
+                        <div><label class="${labelCls}">Tanggal Lahir</label><input required type="date" name="tanggal_lahir" value="${/^\d{4}-\d{2}-\d{2}$/.test(tglLahirVal) ? tglLahirVal : ''}" class="${inputCls}"></div>
+                    </div>
+                    <div class="grid grid-cols-2 gap-3">
+                        <div><label class="${labelCls}">Jabatan</label><input required name="jabatan" value="${escapeHtml(item.jabatan || '')}" class="${inputCls}" placeholder="Contoh: Guru Kelas"></div>
                         <div><label class="${labelCls}">Status</label>
                             <select name="status" class="${inputCls}">
                                 ${['Aktif','GTY','PNS','PPPK','Honorer','Non-Aktif'].map(s => `<option value="${s}" ${item.status === s ? 'selected' : ''}>${s}</option>`).join('')}
                             </select>
                         </div>
-                        <div><label class="${labelCls}">Nomor Tlpn</label><input required name="telp" value="${item.telp || ''}" class="${inputCls}" placeholder="0812-xxxx-xxxx"></div>
                     </div>
                     <div class="grid grid-cols-2 gap-3">
-                        <div><label class="${labelCls}">TMT Tugas</label><input type="date" lang="id-ID" name="tmt_tugas" value="${item.tmt_tugas && item.tmt_tugas !== '-' ? item.tmt_tugas : ''}" class="${inputCls}"></div>
-                        <div><label class="${labelCls}">TMT Keluar (Opsional)</label><input name="tmt_keluar" value="${item.tmt_keluar || '-'}" class="${inputCls}" placeholder="- atau YYYY-MM-DD"></div>
+                        <div><label class="${labelCls}">TMT Tugas</label><input type="date" name="tmt_tugas" value="${/^\d{4}-\d{2}-\d{2}$/.test(tmtTugasVal) ? tmtTugasVal : ''}" class="${inputCls}"></div>
+                        <div><label class="${labelCls}">TMT Keluar (Opsional)</label><input type="date" name="tmt_keluar" value="${/^\d{4}-\d{2}-\d{2}$/.test(tmtKeluarVal) ? tmtKeluarVal : ''}" class="${inputCls}"></div>
+                    </div>
+                    <div><label class="${labelCls}">Nomor Tlpn</label><input required name="telp" value="${escapeHtml(item.telp || '')}" class="${inputCls}" placeholder="0812-xxxx-xxxx"></div>
+                    <div class="flex items-center gap-3 pt-1">
+                        <div class="w-12 h-12 rounded-full bg-emerald-50 border border-emerald-200 overflow-hidden flex items-center justify-center shrink-0">
+                            <img id="guru-photo-preview" src="${escapeHtml(currentGuruPhoto)}" class="${currentGuruPhoto ? '' : 'hidden'} w-full h-full object-cover" alt="Preview Foto PTK">
+                            <i id="guru-photo-fallback" data-lucide="user" class="${currentGuruPhoto ? 'hidden' : ''} w-5 h-5 text-emerald-600"></i>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <label class="cursor-pointer px-3 py-1.5 rounded-lg bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-semibold">
+                                Unggah Foto
+                                <input type="file" accept="image/*" onchange="uploadGuruPhoto(event)" class="hidden">
+                            </label>
+                            <button type="button" onclick="clearGuruPhoto()" class="px-3 py-1.5 rounded-lg border border-slate-200 text-slate-600 hover:bg-slate-50 text-xs font-semibold">Hapus</button>
+                        </div>
                     </div>
                 `;
             } else if (type === 'sapras') {
@@ -1842,7 +2020,7 @@
                         <div><label class="${labelCls}">Lokasi</label><input required name="lokasi" value="${item.lokasi || ''}" class="${inputCls}" placeholder="Contoh: Ruang TU"></div>
                     </div>
                     <div class="grid grid-cols-2 gap-3">
-                        <div><label class="${labelCls}">Tanggal Pengadaan</label><input type="date" lang="id-ID" name="tgl_pengadaan" value="${item.tgl_pengadaan || ''}" class="${inputCls}"></div>
+                        <div><label class="${labelCls}">Tanggal Pengadaan</label><input type="date" name="tgl_pengadaan" value="${item.tgl_pengadaan || ''}" class="${inputCls}"></div>
                         <div><label class="${labelCls}">Kondisi</label>
                             <select name="kondisi" class="${inputCls}">
                                 ${['Baik','Perbaikan','Rusak'].map(c => `<option value="${c}" ${item.kondisi === c ? 'selected' : ''}>${c}</option>`).join('')}
@@ -1974,6 +2152,9 @@
             } else if (event.key === KOP_STORAGE_KEY) {
                 kopImageData = event.newValue;
                 applyKopPreview();
+            } else if (event.key === LOGIN_BG_STORAGE_KEY) {
+                loginBgData = event.newValue;
+                applyLoginBg();
             } else if (event.key === USERS_STORAGE_KEY || event.key === ACTIVE_USER_KEY || event.key === AUTH_SESSION_KEY) {
                 syncAuthUI();
             } else if (event.key === STORAGE_KEY) {
@@ -1988,6 +2169,7 @@
             lucide.createIcons();
             applySchoolLogo();
             applyKopPreview();
+            applyLoginBg();
             syncAuthUI();
             if (isAuthenticated()) {
                 renderAllTables();
