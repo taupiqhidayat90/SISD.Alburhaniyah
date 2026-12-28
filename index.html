@@ -1189,6 +1189,31 @@
             }) + ' • ' + now.toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' }) + ' WIB';
         }
 
+        function formatIndonesianDate(value) {
+            if (!value || value === '-') return '-';
+
+            const text = String(value).trim();
+            let date;
+
+            if (/^\d{4}-\d{2}-\d{2}$/.test(text)) {
+                const [year, month, day] = text.split('-').map(Number);
+                date = new Date(year, month - 1, day);
+            } else if (/^\d{2}\/\d{2}\/\d{4}$/.test(text)) {
+                const [day, month, year] = text.split('/').map(Number);
+                date = new Date(year, month - 1, day);
+            } else {
+                return text;
+            }
+
+            if (Number.isNaN(date.getTime())) return text;
+
+            return date.toLocaleDateString('id-ID', {
+                day: '2-digit',
+                month: 'long',
+                year: 'numeric'
+            });
+        }
+
         function showToast(message, type = 'success') {
             const container = document.getElementById('toast-container');
             if (!container) return;
@@ -1419,8 +1444,8 @@
                     <td class="px-4 py-3.5 whitespace-nowrap">
                         <span class="px-2.5 py-1 rounded-full text-xs font-medium bg-emerald-50 text-emerald-700">${escapeHtml(g.status || '-')}</span>
                     </td>
-                    <td class="px-4 py-3.5 text-slate-600 whitespace-nowrap">${escapeHtml(g.tmt_tugas || '-')}</td>
-                    <td class="px-4 py-3.5 text-slate-600 whitespace-nowrap">${escapeHtml(g.tmt_keluar || '-')}</td>
+                    <td class="px-4 py-3.5 text-slate-600 whitespace-nowrap">${escapeHtml(formatIndonesianDate(g.tmt_tugas))}</td>
+                    <td class="px-4 py-3.5 text-slate-600 whitespace-nowrap">${escapeHtml(formatIndonesianDate(g.tmt_keluar))}</td>
                     <td class="px-4 py-3.5 text-slate-600 whitespace-nowrap">${escapeHtml(g.telp || '-')}</td>
                     <td class="px-4 py-3.5 text-center whitespace-nowrap no-print">
                         ${g.foto
@@ -1464,7 +1489,7 @@
                         <td class="px-6 py-4"><span class="px-2.5 py-1 bg-slate-100 text-slate-700 rounded-lg text-xs font-medium">${escapeHtml(s.kategori)}</span></td>
                         <td class="px-6 py-4 text-slate-700">${escapeHtml(s.jumlah)}</td>
                         <td class="px-6 py-4 text-slate-600">${escapeHtml(s.lokasi)}</td>
-                        <td class="px-6 py-4 text-slate-600 whitespace-nowrap">${escapeHtml(s.tgl_pengadaan || '-')}</td>
+                        <td class="px-6 py-4 text-slate-600 whitespace-nowrap">${escapeHtml(formatIndonesianDate(s.tgl_pengadaan))}</td>
                         <td class="px-6 py-4"><span class="px-2.5 py-1 rounded-full text-xs font-medium ${badgeCls}">${escapeHtml(s.kondisi)}</span></td>
                         <td class="px-6 py-4 text-right space-x-1 whitespace-nowrap no-print">
                             <button onclick="openModal('sapras', ${s.id})" class="p-1.5 text-slate-400 hover:text-primary-600 hover:bg-primary-50 rounded-lg transition-colors" title="Edit">
@@ -1497,8 +1522,8 @@
                     'PENDIDIKAN TERAKHIR': g.pendidikan || '',
                     'JABATAN': g.jabatan || g.mapel || '',
                     'STATUS': g.status || '',
-                    'TMT TUGAS': g.tmt_tugas || '',
-                    'TMT KELUAR': g.tmt_keluar || '-',
+                    'TMT TUGAS': g.tmt_tugas ? formatIndonesianDate(g.tmt_tugas) : '-',
+                    'TMT KELUAR': g.tmt_keluar ? formatIndonesianDate(g.tmt_keluar) : '-',
                     'NOMOR TLPN': g.telp || '',
                     'PHOTO': g.foto ? 'Ada' : 'Tidak Ada'
                 }));
@@ -1524,7 +1549,7 @@
                     'KATEGORI': s.kategori || '',
                     'JUMLAH': s.jumlah || 0,
                     'LOKASI': s.lokasi || '',
-                    'TGL PENGADAAN': s.tgl_pengadaan || '',
+                    'TGL PENGADAAN': s.tgl_pengadaan ? formatIndonesianDate(s.tgl_pengadaan) : '-',
                     'KONDISI': s.kondisi || ''
                 }));
             }
@@ -1796,7 +1821,7 @@
                         <div><label class="${labelCls}">Nomor Tlpn</label><input required name="telp" value="${item.telp || ''}" class="${inputCls}" placeholder="0812-xxxx-xxxx"></div>
                     </div>
                     <div class="grid grid-cols-2 gap-3">
-                        <div><label class="${labelCls}">TMT Tugas</label><input type="date" name="tmt_tugas" value="${item.tmt_tugas && item.tmt_tugas !== '-' ? item.tmt_tugas : ''}" class="${inputCls}"></div>
+                        <div><label class="${labelCls}">TMT Tugas</label><input type="date" lang="id-ID" name="tmt_tugas" value="${item.tmt_tugas && item.tmt_tugas !== '-' ? item.tmt_tugas : ''}" class="${inputCls}"></div>
                         <div><label class="${labelCls}">TMT Keluar (Opsional)</label><input name="tmt_keluar" value="${item.tmt_keluar || '-'}" class="${inputCls}" placeholder="- atau YYYY-MM-DD"></div>
                     </div>
                 `;
@@ -1817,7 +1842,7 @@
                         <div><label class="${labelCls}">Lokasi</label><input required name="lokasi" value="${item.lokasi || ''}" class="${inputCls}" placeholder="Contoh: Ruang TU"></div>
                     </div>
                     <div class="grid grid-cols-2 gap-3">
-                        <div><label class="${labelCls}">Tanggal Pengadaan</label><input type="date" name="tgl_pengadaan" value="${item.tgl_pengadaan || ''}" class="${inputCls}"></div>
+                        <div><label class="${labelCls}">Tanggal Pengadaan</label><input type="date" lang="id-ID" name="tgl_pengadaan" value="${item.tgl_pengadaan || ''}" class="${inputCls}"></div>
                         <div><label class="${labelCls}">Kondisi</label>
                             <select name="kondisi" class="${inputCls}">
                                 ${['Baik','Perbaikan','Rusak'].map(c => `<option value="${c}" ${item.kondisi === c ? 'selected' : ''}>${c}</option>`).join('')}
