@@ -714,6 +714,12 @@
         const LOGO_STORAGE_KEY = 'ynbs_school_logo';
         const KOP_STORAGE_KEY = 'ynbs_print_kop';
         const LOGIN_BG_STORAGE_KEY = 'ynbs_login_bg';
+
+        // Aset bawaan lintas perangkat (isi dengan path file di repo, mis. './logo-sekolah.png', atau kosongkan '' jika belum ada)
+        const DEFAULT_SCHOOL_LOGO = './assetslogo-sekolah.png';
+        const DEFAULT_LOGIN_BG = './assetslogin-bg.jpg';
+        const DEFAULT_KOP_IMAGE = './assetskop-surat.png';
+
         const DEFAULT_DATA = {
             murid: [
                 { id: 1, nipd: '242501001', nisn: '0151001001', nama: 'Muhammad Farhan', gender: 'Laki-laki', tempat_lahir: 'Bekasi', tanggal_lahir: '2015-05-12', kelas: '4A', status: 'Aktif', tahun_lulus: '-', nama_ayah: 'Hendra Wijaya', nama_ibu: 'Siti Rahmah' },
@@ -825,9 +831,9 @@
         }
 
         let appData = loadSchoolData();
-        let schoolLogoData = localStorage.getItem(LOGO_STORAGE_KEY) || null;
-        let kopImageData = localStorage.getItem(KOP_STORAGE_KEY) || null;
-        let loginBgData = localStorage.getItem(LOGIN_BG_STORAGE_KEY) || null;
+        let schoolLogoData = localStorage.getItem(LOGO_STORAGE_KEY) || DEFAULT_SCHOOL_LOGO || null;
+        let kopImageData = localStorage.getItem(KOP_STORAGE_KEY) || DEFAULT_KOP_IMAGE || null;
+        let loginBgData = localStorage.getItem(LOGIN_BG_STORAGE_KEY) || DEFAULT_LOGIN_BG || null;
         let currentModalType = null;
         let editingId = null;
         let currentGuruPhoto = '';
@@ -897,7 +903,7 @@
         }
 
         function resetSchoolLogo() {
-            schoolLogoData = null;
+            schoolLogoData = DEFAULT_SCHOOL_LOGO || null;
             localStorage.removeItem(LOGO_STORAGE_KEY);
             applySchoolLogo();
             showToast('Logo sekolah dikembalikan ke bawaan', 'info');
@@ -927,7 +933,7 @@
         }
 
         function resetKopImage() {
-            kopImageData = null;
+            kopImageData = DEFAULT_KOP_IMAGE || null;
             localStorage.removeItem(KOP_STORAGE_KEY);
             applyKopPreview();
             showToast('Kop surat cetak dikembalikan ke teks bawaan', 'info');
@@ -989,7 +995,7 @@
         }
 
         function resetLoginBg() {
-            loginBgData = null;
+            loginBgData = DEFAULT_LOGIN_BG || null;
             localStorage.removeItem(LOGIN_BG_STORAGE_KEY);
             applyLoginBg();
             showToast('Latar belakang login dikembalikan ke bawaan', 'info');
@@ -1136,8 +1142,9 @@
             sessionStorage.removeItem(ACTIVE_USER_KEY);
             localStorage.removeItem(AUTH_SESSION_KEY);
             localStorage.removeItem(ACTIVE_USER_KEY);
-            schoolLogoData = localStorage.getItem(LOGO_STORAGE_KEY) || schoolLogoData;
-            kopImageData = localStorage.getItem(KOP_STORAGE_KEY) || kopImageData;
+            schoolLogoData = localStorage.getItem(LOGO_STORAGE_KEY) || DEFAULT_SCHOOL_LOGO || null;
+            kopImageData = localStorage.getItem(KOP_STORAGE_KEY) || DEFAULT_KOP_IMAGE || null;
+            loginBgData = localStorage.getItem(LOGIN_BG_STORAGE_KEY) || DEFAULT_LOGIN_BG || null;
             const usernameEl = document.getElementById('login-username');
             const passwordEl = document.getElementById('login-password');
             if (usernameEl) usernameEl.value = '';
@@ -2147,13 +2154,13 @@
 
         window.addEventListener('storage', (event) => {
             if (event.key === LOGO_STORAGE_KEY) {
-                schoolLogoData = event.newValue;
+                schoolLogoData = event.newValue || DEFAULT_SCHOOL_LOGO || null;
                 applySchoolLogo();
             } else if (event.key === KOP_STORAGE_KEY) {
-                kopImageData = event.newValue;
+                kopImageData = event.newValue || DEFAULT_KOP_IMAGE || null;
                 applyKopPreview();
             } else if (event.key === LOGIN_BG_STORAGE_KEY) {
-                loginBgData = event.newValue;
+                loginBgData = event.newValue || DEFAULT_LOGIN_BG || null;
                 applyLoginBg();
             } else if (event.key === USERS_STORAGE_KEY || event.key === ACTIVE_USER_KEY || event.key === AUTH_SESSION_KEY) {
                 syncAuthUI();
