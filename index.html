@@ -63,6 +63,24 @@
             from { opacity: 0; transform: translateY(6px); }
             to { opacity: 1; transform: translateY(0); }
         }
+        .table-scroll-wrap {
+            max-height: calc(100vh - 280px);
+            overflow: auto;
+            scrollbar-gutter: stable;
+        }
+        .table-scroll-wrap thead th {
+            position: sticky;
+            top: 0;
+            z-index: 10;
+            background-color: #ecfdf5;
+            color: #064e3b;
+            box-shadow: inset 0 -1px 0 #d1fae5;
+        }
+        #view-lulus .table-scroll-wrap thead th {
+            background-color: #f0f9ff;
+            color: #082f49;
+            box-shadow: inset 0 -1px 0 #e0f2fe;
+        }
         @media print {
             .no-print { display: none !important; }
             body { background: #fff !important; }
@@ -107,7 +125,7 @@
                     <span>Ingat sesi login di perangkat ini</span>
                 </label>
                 <button type="submit" class="w-full py-2.5 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-sm font-semibold shadow-md transition-colors">
-                    Masuk ke Dashboard
+                    LOGIN
                 </button>
                 <p class="text-[11px] text-slate-500 text-center pt-1">Copyright : Taupiq Hidayattulloh, S.Pd., Gr</p>
             </form>
@@ -115,12 +133,12 @@
     </div>
 
     <!-- Main App Shell -->
-    <div id="app-shell" class="hidden min-h-screen flex">
+    <div id="app-shell" class="hidden min-h-screen lg:h-screen lg:overflow-hidden flex">
         <!-- Mobile Sidebar Backdrop -->
         <div id="sidebar-backdrop" onclick="toggleSidebar()" class="hidden fixed inset-0 bg-slate-900/50 z-30 lg:hidden"></div>
 
         <!-- Sidebar -->
-        <aside id="sidebar" class="fixed lg:static inset-y-0 left-0 z-40 w-64 bg-emerald-950 text-white flex flex-col -translate-x-full lg:translate-x-0 transition-transform duration-200 no-print">
+        <aside id="sidebar" class="fixed lg:sticky lg:top-0 inset-y-0 left-0 z-40 w-64 h-screen lg:h-full bg-emerald-950 text-white flex flex-col overflow-y-auto shrink-0 -translate-x-full lg:translate-x-0 transition-transform duration-200 no-print">
             <div class="p-5 border-b border-emerald-900 flex items-center gap-3">
                 <div class="w-11 h-11 rounded-xl bg-emerald-900 border border-amber-300/40 flex items-center justify-center overflow-hidden shrink-0">
                     <img id="sidebar-logo-img" alt="Logo Sekolah" class="hidden w-full h-full object-contain p-0.5 bg-white">
@@ -176,9 +194,9 @@
         </aside>
 
         <!-- Main Column -->
-        <div class="flex-1 flex flex-col min-w-0">
+        <div class="flex-1 flex flex-col min-w-0 lg:h-screen lg:overflow-hidden">
             <!-- Header -->
-            <header class="sticky top-0 z-20 bg-white/90 backdrop-blur border-b border-emerald-100 px-4 lg:px-7 py-3.5 flex items-center justify-between gap-3 no-print">
+            <header class="sticky top-0 z-20 bg-white/90 backdrop-blur border-b border-emerald-100 px-4 lg:px-7 py-3.5 flex items-center justify-between gap-3 shrink-0 no-print">
                 <div class="flex items-center gap-3 min-w-0">
                     <button onclick="toggleSidebar()" class="lg:hidden p-2 rounded-xl text-slate-600 hover:bg-slate-100">
                         <i data-lucide="menu" class="w-5 h-5"></i>
@@ -189,6 +207,12 @@
                     </div>
                 </div>
                 <div class="flex items-center gap-2 shrink-0">
+                    <div class="hidden md:flex items-center gap-2 px-3 py-1.5 rounded-xl text-xs font-semibold bg-emerald-950 text-amber-300 border border-emerald-800 shadow-inner whitespace-nowrap tabular-nums" title="Waktu Digital Indonesia Barat (WIB)">
+                        <i data-lucide="clock" class="w-3.5 h-3.5 text-amber-300 shrink-0"></i>
+                        <span id="header-date" class="text-emerald-100 font-medium"></span>
+                        <span class="text-emerald-600">|</span>
+                        <span id="header-datetime" class="font-mono tracking-wider text-amber-300">00:00:00 WIB</span>
+                    </div>
                     <button onclick="openAccountModal()" class="hidden sm:inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold border border-emerald-200 text-emerald-800 hover:bg-emerald-50">
                         <i data-lucide="user-cog" class="w-3.5 h-3.5"></i>
                         <span>Akun</span>
@@ -202,14 +226,14 @@
             </header>
 
             <!-- Content -->
-            <main class="flex-1 p-4 lg:p-7 space-y-6">
+            <main class="flex-1 p-4 lg:p-7 space-y-6 lg:overflow-y-auto">
                 <!-- DASHBOARD VIEW -->
                 <section id="view-dashboard" class="space-y-6 fade-in">
                     <!-- Welcome Banner -->
                     <div class="bg-gradient-to-br from-emerald-950 via-emerald-800 to-teal-900 rounded-3xl p-6 sm:p-8 text-white shadow-xl border border-amber-300/20">
                         <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
                             <div>
-                                <p class="text-sm sm:text-base uppercase tracking-wider text-amber-300 font-bold">SEKOLAH DASAR</p>
+                                <p class="text-sm sm:text-base uppercase tracking-wider text-amber-300 font-bold">SISTEM INFORMASI SEKOLAH</p>
                                 <h2 class="text-2xl sm:text-4xl font-extrabold tracking-tight mt-1">AL-BURHANIYAH GEDUNG B</h2>
                                 <p class="text-xs sm:text-sm text-emerald-100 mt-1">Kp. Cijengkol RT.01 RW.01 Desa Cijengkol, Kec. Setu, Kab. Bekasi, Prov. Jawa Barat</p>
                             </div>
@@ -306,17 +330,26 @@
                     </div>
 
                     <!-- Summary Panels -->
-                    <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
-                        <div class="bg-white rounded-2xl border border-slate-200/80 shadow-sm overflow-hidden">
-                            <div class="px-6 py-4 border-b border-slate-100 flex items-center justify-between">
+                    <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 items-stretch">
+                        <div class="bg-white rounded-2xl border border-slate-200/80 shadow-sm overflow-hidden flex flex-col">
+                            <div class="px-6 py-4 border-b border-slate-100 flex items-center justify-between shrink-0">
                                 <h3 class="text-sm font-bold text-slate-900">Murid Terbaru</h3>
                                 <button onclick="switchTab('murid')" class="text-xs font-semibold text-emerald-700 hover:underline">Lihat semua</button>
                             </div>
-                            <div id="dashboard-murid-list" class="divide-y divide-slate-100"></div>
+                            <div id="dashboard-murid-list" class="divide-y divide-slate-100 flex-1"></div>
                         </div>
-                        <div class="bg-white rounded-2xl border border-slate-200/80 shadow-sm p-6">
-                            <h3 class="text-sm font-bold text-slate-900 mb-4">Ringkasan Kondisi Sarana Prasarana</h3>
-                            <div id="dashboard-sapras-list" class="space-y-4"></div>
+                        <div class="bg-white rounded-2xl border border-slate-200/80 shadow-sm overflow-hidden flex flex-col">
+                            <div class="px-6 py-4 border-b border-slate-100 flex items-center justify-between shrink-0">
+                                <h3 class="text-sm font-bold text-slate-900">PTK Terbaru</h3>
+                                <button onclick="switchTab('guru')" class="text-xs font-semibold text-emerald-700 hover:underline">Lihat semua</button>
+                            </div>
+                            <div id="dashboard-guru-list" class="divide-y divide-slate-100 flex-1"></div>
+                        </div>
+                        <div class="bg-white rounded-2xl border border-slate-200/80 shadow-sm p-6 flex flex-col">
+                            <div class="flex items-center justify-between mb-4 shrink-0">
+                                <h3 class="text-sm font-bold text-slate-900">Ringkasan Kondisi Sarana Prasarana</h3>
+                            </div>
+                            <div id="dashboard-sapras-list" class="flex-1 flex flex-col justify-between gap-4"></div>
                         </div>
                     </div>
                 </section>
@@ -363,7 +396,7 @@
                         </div>
                     </div>
 
-                    <div class="bg-white rounded-2xl border border-slate-200/80 shadow-sm overflow-x-auto">
+                    <div class="bg-white rounded-2xl border border-slate-200/80 shadow-sm table-scroll-wrap">
                         <table class="w-full text-sm text-left">
                             <thead class="bg-emerald-50/70 text-emerald-950 text-xs uppercase tracking-wider border-b border-emerald-100">
                                 <tr>
@@ -412,7 +445,7 @@
                         </div>
                     </div>
 
-                    <div class="bg-white rounded-2xl border border-slate-200/80 shadow-sm overflow-x-auto">
+                    <div class="bg-white rounded-2xl border border-slate-200/80 shadow-sm table-scroll-wrap">
                         <table class="w-full text-sm text-left">
                             <thead class="bg-sky-50/80 text-sky-950 text-xs uppercase tracking-wider border-b border-sky-100">
                                 <tr>
@@ -471,7 +504,7 @@
                         </div>
                     </div>
 
-                    <div class="bg-white rounded-2xl border border-slate-200/80 shadow-sm overflow-x-auto">
+                    <div class="bg-white rounded-2xl border border-slate-200/80 shadow-sm table-scroll-wrap">
                         <table class="w-full text-sm text-left">
                             <thead class="bg-emerald-50/70 text-emerald-950 text-xs uppercase tracking-wider border-b border-emerald-100">
                                 <tr>
@@ -528,7 +561,7 @@
                         </div>
                     </div>
 
-                    <div class="bg-white rounded-2xl border border-slate-200/80 shadow-sm overflow-x-auto">
+                    <div class="bg-white rounded-2xl border border-slate-200/80 shadow-sm table-scroll-wrap">
                         <table class="w-full text-sm text-left">
                             <thead class="bg-emerald-50/70 text-emerald-950 text-xs uppercase tracking-wider border-b border-emerald-100">
                                 <tr>
@@ -549,7 +582,7 @@
             </main>
 
             <!-- Footer -->
-            <footer class="bg-emerald-900 border-t border-emerald-800 px-6 py-5 text-center no-print">
+            <footer class="bg-emerald-900 border-t border-emerald-800 px-6 py-5 text-center shrink-0 no-print">
                 <p class="text-xs sm:text-sm font-bold tracking-wide text-white">BERSAMA BERTUMBUH - BERSAMA MENYUSUN</p>
                 <p class="text-[11px] sm:text-xs font-semibold text-amber-300 mt-0.5">IKHLAS MEMBERSAMAI SETULUS HATI MELAYANI</p>
                 <p class="text-[11px] text-emerald-100/90 mt-1.5">Copyright: Taupiq Hidayattulloh, S.Pd., Gr.</p>
@@ -576,7 +609,7 @@
         </div>
     </div>
 
-    <!-- Account Modal (Change Name & Password + Multi-User Admin + School Logo + Print Letterhead) -->
+    <!-- Account Modal -->
     <div id="account-overlay" class="hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-xs items-center justify-center p-4">
         <div class="bg-white rounded-2xl shadow-2xl w-full max-w-lg max-h-[90vh] overflow-y-auto fade-in">
             <div class="px-6 py-4 border-b border-slate-100 flex items-center justify-between">
@@ -715,10 +748,9 @@
         const KOP_STORAGE_KEY = 'ynbs_print_kop';
         const LOGIN_BG_STORAGE_KEY = 'ynbs_login_bg';
 
-        // Aset bawaan lintas perangkat (isi dengan path file di repo, mis. './logo-sekolah.png', atau kosongkan '' jika belum ada)
-        const DEFAULT_SCHOOL_LOGO = './assetslogo-sekolah.png';
-        const DEFAULT_LOGIN_BG = './assetslogin-bg.jpg';
-        const DEFAULT_KOP_IMAGE = './assetskop-surat.png';
+        const DEFAULT_SCHOOL_LOGO = './assets/logo-sekolah.png';
+        const DEFAULT_LOGIN_BG = './assets/login-bg.jpg';
+        const DEFAULT_KOP_IMAGE = './assets/kop-surat.png';
 
         const DEFAULT_DATA = {
             murid: [
@@ -765,6 +797,20 @@
         }
 
         const BULAN_ID = ['Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni', 'Juli', 'Agustus', 'September', 'Oktober', 'November', 'Desember'];
+        const BULAN_MAP = {
+            januari: '01', jan: '01',
+            februari: '02', feb: '02',
+            maret: '03', mar: '03',
+            april: '04', apr: '04',
+            mei: '05', may: '05',
+            juni: '06', jun: '06',
+            juli: '07', jul: '07',
+            agustus: '08', agu: '08', agt: '08', aug: '08',
+            september: '09', sep: '09', sept: '09',
+            oktober: '10', okt: '10', oct: '10',
+            november: '11', nov: '11',
+            desember: '12', des: '12', dec: '12'
+        };
 
         function excelSerialToISO(serial) {
             const num = Number(serial);
@@ -778,26 +824,54 @@
             return `${y}-${m}-${d}`;
         }
 
-        function formatTanggalDDMMMMYYYY(val) {
-            if (!val || val === '-') return '-';
+        function normalizeToISO(val) {
+            if (!val || val === '-') return '';
             const str = String(val).trim();
+            if (!str || str === '-') return '';
+
+            if (/^\d{4}-\d{1,2}-\d{1,2}$/.test(str)) {
+                const [y, m, d] = str.split('-');
+                return `${y}-${String(parseInt(m, 10)).padStart(2, '0')}-${String(parseInt(d, 10)).padStart(2, '0')}`;
+            }
+
             if (/^\d{4,6}(\.\d+)?$/.test(str)) {
-                const iso = excelSerialToISO(str);
-                if (iso) return formatTanggalDDMMMMYYYY(iso);
+                return excelSerialToISO(str) || '';
             }
-            const isoMatch = str.match(/^(\d{4})-(\d{1,2})-(\d{1,2})$/);
-            if (isoMatch) {
-                const y = isoMatch[1];
-                const m = parseInt(isoMatch[2], 10);
-                const d = String(parseInt(isoMatch[3], 10)).padStart(2, '0');
-                if (m >= 1 && m <= 12) return `${d} ${BULAN_ID[m - 1]} ${y}`;
+
+            const slashOrDash = str.match(/^(\d{1,2})[\/\-](\d{1,2})[\/\-](\d{4})$/);
+            if (slashOrDash) {
+                const d = String(parseInt(slashOrDash[1], 10)).padStart(2, '0');
+                const m = String(parseInt(slashOrDash[2], 10)).padStart(2, '0');
+                const y = slashOrDash[3];
+                return `${y}-${m}-${d}`;
             }
+
+            const indoDate = str.match(/^(\d{1,2})\s+([A-Za-z]+)\s+(\d{4})$/);
+            if (indoDate) {
+                const d = String(parseInt(indoDate[1], 10)).padStart(2, '0');
+                const m = BULAN_MAP[indoDate[2].toLowerCase()];
+                const y = indoDate[3];
+                if (m) return `${y}-${m}-${d}`;
+            }
+
             const parsed = new Date(str);
             if (!isNaN(parsed.getTime())) {
+                const y = parsed.getFullYear();
+                const m = String(parsed.getMonth() + 1).padStart(2, '0');
                 const d = String(parsed.getDate()).padStart(2, '0');
-                return `${d} ${BULAN_ID[parsed.getMonth()]} ${parsed.getFullYear()}`;
+                return `${y}-${m}-${d}`;
             }
-            return str;
+            return '';
+        }
+
+        function formatTanggalDDMMMMYYYY(val) {
+            if (!val || val === '-') return '-';
+            const iso = normalizeToISO(val);
+            if (iso) {
+                const [y, m, d] = iso.split('-');
+                return `${d} ${BULAN_ID[parseInt(m, 10) - 1]} ${y}`;
+            }
+            return String(val);
         }
 
         function splitTTL(ttl) {
@@ -1053,9 +1127,7 @@
             const initials = user.name.split(' ').map(n => n[0]).join('').substring(0, 2).toUpperCase();
             if (nameEl) nameEl.textContent = user.name;
             if (roleEl) roleEl.textContent = user.role;
-            if (avatarEl) {
-                avatarEl.textContent = initials;
-            }
+            if (avatarEl) avatarEl.textContent = initials;
             if (headerNameEl) headerNameEl.textContent = user.name;
             if (headerAvatarEl) headerAvatarEl.textContent = initials;
         }
@@ -1083,9 +1155,7 @@
 
             closeAccountModal();
             if (errorEl) errorEl.classList.add('hidden');
-            if (usernameEl && active && !usernameEl.value) {
-                usernameEl.value = active.username;
-            }
+            if (usernameEl && active && !usernameEl.value) usernameEl.value = active.username;
             if (appShell) appShell.classList.add('hidden');
             if (loginScreen) loginScreen.classList.remove('hidden');
             applySchoolLogo();
@@ -1202,15 +1272,18 @@
                 errorEl.classList.remove('hidden');
                 return;
             }
+            if (newPass.trim() && newPass.trim().length < 4) {
+                errorEl.textContent = 'Password baru minimal 4 karakter.';
+                errorEl.classList.remove('hidden');
+                return;
+            }
 
             const users = loadUsers();
             const idx = users.findIndex(u => u.id === user.id);
             if (idx === -1) return;
 
             users[idx].name = name || users[idx].name;
-            if (newPass.trim()) {
-                users[idx].password = newPass.trim();
-            }
+            if (newPass.trim()) users[idx].password = newPass.trim();
             saveUsers(users);
             syncUserBadge();
             renderUsersList();
@@ -1280,13 +1353,6 @@
             }
         }
 
-        function resetDemoData() {
-            appData = JSON.parse(JSON.stringify(DEFAULT_DATA));
-            saveData();
-            renderAllTables();
-            showToast('Data berhasil dikembalikan ke data awal', 'info');
-        }
-
         function toggleSidebar() {
             const sidebar = document.getElementById('sidebar');
             const backdrop = document.getElementById('sidebar-backdrop');
@@ -1301,9 +1367,7 @@
 
             validTabs.forEach((name) => {
                 const section = document.getElementById(`view-${name}`);
-                if (section) {
-                    section.classList.toggle('hidden', name !== targetTab);
-                }
+                if (section) section.classList.toggle('hidden', name !== targetTab);
             });
 
             document.querySelectorAll('.nav-btn').forEach((btn) => {
@@ -1319,26 +1383,11 @@
             });
 
             const meta = {
-                dashboard: {
-                    title: 'YAYASAN NURUL BURHAN SURYANI',
-                    subtitle: 'SDIT AL-BURHANIYAH "B" • Setu, Kabupaten Bekasi'
-                },
-                murid: {
-                    title: 'Data Murid',
-                    subtitle: 'Manajemen Data Peserta Didik • SDIT AL-BURHANIYAH "B"'
-                },
-                lulus: {
-                    title: 'Daftar Murid Lulus',
-                    subtitle: 'Arsip Alumni & Tahun Kelulusan • SDIT AL-BURHANIYAH "B"'
-                },
-                guru: {
-                    title: 'Data PTK',
-                    subtitle: 'Manajemen Pendidik & Tenaga Kependidikan • SDIT AL-BURHANIYAH "B"'
-                },
-                sapras: {
-                    title: 'Sarana Prasarana',
-                    subtitle: 'Inventaris & Kondisi Fasilitas • SDIT AL-BURHANIYAH "B"'
-                }
+                dashboard: { title: 'YAYASAN NURUL BURHAN SURYANI', subtitle: 'SDIT AL-BURHANIYAH "B" • Setu, Kabupaten Bekasi' },
+                murid: { title: 'Data Murid', subtitle: 'Manajemen Data Peserta Didik • SDIT AL-BURHANIYAH "B"' },
+                lulus: { title: 'Daftar Murid Lulus', subtitle: 'Arsip Alumni & Tahun Kelulusan • SDIT AL-BURHANIYAH "B"' },
+                guru: { title: 'Data PTK', subtitle: 'Manajemen Pendidik & Tenaga Kependidikan • SDIT AL-BURHANIYAH "B"' },
+                sapras: { title: 'Sarana Prasarana', subtitle: 'Inventaris & Kondisi Fasilitas • SDIT AL-BURHANIYAH "B"' }
             };
 
             const titleEl = document.getElementById('page-title');
@@ -1391,6 +1440,27 @@
             }, 3000);
         }
 
+        function updateHeaderDateTime() {
+            const timeEl = document.getElementById('header-datetime');
+            const dateEl = document.getElementById('header-date');
+            if (!timeEl && !dateEl) return;
+            const now = new Date();
+            const dateStr = now.toLocaleDateString('id-ID', {
+                weekday: 'short',
+                day: '2-digit',
+                month: 'short',
+                year: 'numeric'
+            });
+            const timeStr = now.toLocaleTimeString('id-ID', {
+                hour: '2-digit',
+                minute: '2-digit',
+                second: '2-digit',
+                hour12: false
+            });
+            if (dateEl) dateEl.textContent = dateStr;
+            if (timeEl) timeEl.textContent = `${timeStr} WIB`;
+        }
+
         // --- 4. DASHBOARD RENDERING ---
         function updateDashboard() {
             const totalMurid = appData.murid.length;
@@ -1433,38 +1503,138 @@
                 </div>
             `).join('') : `<p class="p-6 text-sm text-slate-400 text-center">Belum ada data murid.</p>`;
 
+            const guruListEl = document.getElementById('dashboard-guru-list');
+            if (guruListEl) {
+                const latestGuru = appData.guru.slice(-4).reverse();
+                guruListEl.innerHTML = latestGuru.length ? latestGuru.map(g => {
+                    const initials = escapeHtml((g.nama || 'PTK').split(' ').map(n => n[0]).join('').substring(0, 2).toUpperCase());
+                    const avatarHtml = g.foto
+                        ? `<img src="${escapeHtml(g.foto)}" alt="Foto ${escapeHtml(g.nama || 'PTK')}" class="w-9 h-9 rounded-full object-cover border border-purple-200 shrink-0">`
+                        : `<div class="w-9 h-9 rounded-full bg-purple-50 text-purple-700 font-bold text-xs flex items-center justify-center shrink-0">${initials}</div>`;
+                    const jabatan = g.jabatan || g.mapel || '-';
+                    return `
+                        <div class="px-6 py-3.5 flex items-center justify-between hover:bg-slate-50 transition-colors">
+                            <div class="flex items-center gap-3 min-w-0">
+                                ${avatarHtml}
+                                <div class="min-w-0">
+                                    <p class="text-sm font-semibold text-slate-900 truncate">${escapeHtml(g.nama)}</p>
+                                    <p class="text-xs text-slate-500 truncate">${escapeHtml(jabatan)} • ${escapeHtml(g.pendidikan || '-')}</p>
+                                </div>
+                            </div>
+                            <span class="px-2.5 py-1 rounded-full text-xs font-medium bg-purple-50 text-purple-700 shrink-0">
+                                ${escapeHtml(g.status || '-')}
+                            </span>
+                        </div>
+                    `;
+                }).join('') : `<p class="p-6 text-sm text-slate-400 text-center">Belum ada data PTK.</p>`;
+            }
+
             const saprasEl = document.getElementById('dashboard-sapras-list');
             const perbaikanCount = appData.sapras.filter(s => s.kondisi === 'Perbaikan').length;
             const rusakCount = appData.sapras.filter(s => s.kondisi === 'Rusak').length;
             const pct = (c) => totalSapras > 0 ? Math.round((c / totalSapras) * 100) : 0;
 
+            const chartItems = [
+                {
+                    label: 'Baik',
+                    count: baikCount,
+                    percent: pct(baikCount),
+                    frontGrad: 'grad-baik-front',
+                    sideColor: '#047857',
+                    topColor: '#6ee7b7',
+                    textClass: 'text-emerald-700',
+                    bgClass: 'bg-emerald-50'
+                },
+                {
+                    label: 'Perbaikan',
+                    count: perbaikanCount,
+                    percent: pct(perbaikanCount),
+                    frontGrad: 'grad-perbaikan-front',
+                    sideColor: '#b45309',
+                    topColor: '#fcd34d',
+                    textClass: 'text-amber-700',
+                    bgClass: 'bg-amber-50'
+                },
+                {
+                    label: 'Rusak',
+                    count: rusakCount,
+                    percent: pct(rusakCount),
+                    frontGrad: 'grad-rusak-front',
+                    sideColor: '#be123c',
+                    topColor: '#fda4af',
+                    textClass: 'text-rose-700',
+                    bgClass: 'bg-rose-50'
+                }
+            ];
+            const maxBarVal = Math.max(1, ...chartItems.map(i => i.count));
+
+            const svgBars = chartItems.map((item, idx) => {
+                const barWidth = 48;
+                const depthX = 12;
+                const depthY = 8;
+                const x = idx * 116 + 34;
+                const baseY = 134;
+                const maxHeight = 98;
+                const barHeight = item.count > 0 ? Math.max(14, Math.round((item.count / maxBarVal) * maxHeight)) : 0;
+                const y = baseY - barHeight;
+
+                const sidePoly = barHeight > 0
+                    ? `<polygon points="${x + barWidth},${y} ${x + barWidth + depthX},${y - depthY} ${x + barWidth + depthX},${baseY - depthY} ${x + barWidth},${baseY}" fill="${item.sideColor}"></polygon>`
+                    : '';
+                const topPoly = barHeight > 0
+                    ? `<polygon points="${x},${y} ${x + depthX},${y - depthY} ${x + barWidth + depthX},${y - depthY} ${x + barWidth},${y}" fill="${item.topColor}"></polygon>`
+                    : '';
+                const frontRect = barHeight > 0
+                    ? `<rect x="${x}" y="${y}" width="${barWidth}" height="${barHeight}" rx="3" fill="url(#${item.frontGrad})"></rect>`
+                    : '';
+
+                return `
+                    <g>
+                        <ellipse cx="${x + barWidth / 2 + depthX / 2}" cy="${baseY + 2}" rx="${barWidth / 2 + 6}" ry="5" fill="rgba(15, 23, 42, 0.14)"></ellipse>
+                        <polygon points="${x},${baseY} ${x + depthX},${baseY - depthY} ${x + barWidth + depthX},${baseY - depthY} ${x + barWidth},${baseY}" fill="#e2e8f0" opacity="0.65"></polygon>
+                        ${sidePoly}
+                        ${frontRect}
+                        ${topPoly}
+                        <text x="${x + barWidth / 2 + depthX / 2}" y="${Math.max(15, y - depthY - 6)}" text-anchor="middle" font-size="11.5" font-weight="800" fill="#0f172a">${item.count}</text>
+                        <text x="${x + barWidth / 2 + 3}" y="156" text-anchor="middle" font-size="11" font-weight="700" fill="#334155">${item.label}</text>
+                        <text x="${x + barWidth / 2 + 3}" y="169" text-anchor="middle" font-size="10" fill="#64748b">${item.percent}%</text>
+                        <title>${item.label}: ${item.count} item (${item.percent}%)</title>
+                    </g>
+                `;
+            }).join('');
+
             saprasEl.innerHTML = `
-                <div>
-                    <div class="flex justify-between text-xs font-medium mb-1.5">
-                        <span class="text-slate-700">Kondisi Baik</span>
-                        <span class="text-emerald-600">${baikCount} item (${pct(baikCount)}%)</span>
-                    </div>
-                    <div class="w-full bg-slate-100 rounded-full h-2.5">
-                        <div class="bg-emerald-500 h-2.5 rounded-full transition-all duration-500" style="width: ${pct(baikCount)}%"></div>
-                    </div>
+                <div class="rounded-xl border border-slate-200/80 bg-gradient-to-b from-slate-50 to-white p-3 shadow-inner flex-1 flex items-center">
+                    <svg viewBox="0 0 376 178" class="w-full h-full min-h-[176px] overflow-visible" role="img" aria-label="Grafik batang 3D kondisi sarana prasarana">
+                        <defs>
+                            <linearGradient id="grad-baik-front" x1="0" y1="0" x2="0" y2="1">
+                                <stop offset="0%" stop-color="#34d399"></stop>
+                                <stop offset="100%" stop-color="#059669"></stop>
+                            </linearGradient>
+                            <linearGradient id="grad-perbaikan-front" x1="0" y1="0" x2="0" y2="1">
+                                <stop offset="0%" stop-color="#fbbf24"></stop>
+                                <stop offset="100%" stop-color="#d97706"></stop>
+                            </linearGradient>
+                            <linearGradient id="grad-rusak-front" x1="0" y1="0" x2="0" y2="1">
+                                <stop offset="0%" stop-color="#fb7185"></stop>
+                                <stop offset="100%" stop-color="#e11d48"></stop>
+                            </linearGradient>
+                        </defs>
+                        <line x1="14" y1="106" x2="362" y2="106" stroke="#e2e8f0" stroke-dasharray="3 3" stroke-width="1"></line>
+                        <line x1="14" y1="76" x2="362" y2="76" stroke="#e2e8f0" stroke-dasharray="3 3" stroke-width="1"></line>
+                        <line x1="14" y1="46" x2="362" y2="46" stroke="#e2e8f0" stroke-dasharray="3 3" stroke-width="1"></line>
+                        <polygon points="18,134 30,126 364,126 352,134" fill="#cbd5e1" opacity="0.55"></polygon>
+                        <line x1="18" y1="134" x2="352" y2="134" stroke="#94a3b8" stroke-width="1.5"></line>
+                        ${svgBars}
+                    </svg>
                 </div>
-                <div>
-                    <div class="flex justify-between text-xs font-medium mb-1.5">
-                        <span class="text-slate-700">Dalam Perbaikan</span>
-                        <span class="text-amber-600">${perbaikanCount} item (${pct(perbaikanCount)}%)</span>
-                    </div>
-                    <div class="w-full bg-slate-100 rounded-full h-2.5">
-                        <div class="bg-amber-500 h-2.5 rounded-full transition-all duration-500" style="width: ${pct(perbaikanCount)}%"></div>
-                    </div>
-                </div>
-                <div>
-                    <div class="flex justify-between text-xs font-medium mb-1.5">
-                        <span class="text-slate-700">Rusak</span>
-                        <span class="text-rose-600">${rusakCount} item (${pct(rusakCount)}%)</span>
-                    </div>
-                    <div class="w-full bg-slate-100 rounded-full h-2.5">
-                        <div class="bg-rose-500 h-2.5 rounded-full transition-all duration-500" style="width: ${pct(rusakCount)}%"></div>
-                    </div>
+                <div class="grid grid-cols-3 gap-2.5 text-center shrink-0">
+                    ${chartItems.map(item => `
+                        <div class="rounded-xl ${item.bgClass} px-3 py-2 border border-slate-100">
+                            <p class="text-[11px] font-semibold ${item.textClass}">${item.label}</p>
+                            <p class="text-sm font-bold text-slate-900 mt-0.5">${item.count} <span class="text-[11px] font-medium text-slate-500">(${item.percent}%)</span></p>
+                        </div>
+                    `).join('')}
                 </div>
             `;
         }
@@ -1480,7 +1650,12 @@
 
         function renderMurid() {
             const q = document.getElementById('search-murid').value.toLowerCase();
-            const kelasFilter = document.getElementById('filter-kelas').value;
+            const kelasSelect = document.getElementById('filter-kelas');
+            const currentKelas = kelasSelect.value;
+            const classes = [...new Set(['1A', '2A', '3A', '4A', '5A', '6A', ...appData.murid.map(m => m.kelas).filter(Boolean)])];
+            kelasSelect.innerHTML = `<option value="">Semua Kelas</option>` + classes.map(k => `<option value="${escapeHtml(k)}" ${currentKelas === k ? 'selected' : ''}>Kelas ${escapeHtml(k)}</option>`).join('');
+
+            const kelasFilter = kelasSelect.value;
             const statusFilter = document.getElementById('filter-status-murid').value;
             const tbody = document.getElementById('table-murid');
 
@@ -1547,7 +1722,7 @@
             const currentTahun = tahunSelect.value;
             const years = [...new Set(lulusData.map(m => m.tahun_lulus).filter(y => y && y !== '-'))].sort((a, b) => b.localeCompare(a));
 
-            tahunSelect.innerHTML = `<option value="">Semua Tahun Lulus</option>` + years.map(y => `<option value="${y}" ${currentTahun === y ? 'selected' : ''}>Tahun ${y}</option>`).join('');
+            tahunSelect.innerHTML = `<option value="">Semua Tahun Lulus</option>` + years.map(y => `<option value="${escapeHtml(y)}" ${currentTahun === y ? 'selected' : ''}>Tahun ${escapeHtml(y)}</option>`).join('');
 
             const filtered = lulusData.filter(m => {
                 const tempat = getMuridTempatLahir(m);
@@ -1731,7 +1906,7 @@
                     'KATEGORI': s.kategori || '',
                     'JUMLAH': s.jumlah || 0,
                     'LOKASI': s.lokasi || '',
-                    'TGL PENGADAAN': s.tgl_pengadaan || '',
+                    'TGL PENGADAAN': normalizeToISO(s.tgl_pengadaan) || s.tgl_pengadaan || '',
                     'KONDISI': s.kondisi || ''
                 }));
             }
@@ -1766,12 +1941,12 @@
                             const legacyTtl = splitTTL(String(row['TTL'] || row['TEMPAT TANGGAL LAHIR'] || row['ttl'] || ''));
                             obj.tempat_lahir = String(row['TEMPAT LAHIR'] || row['tempat_lahir'] || legacyTtl.tempat || '');
                             const rawTglLahir = String(row['TANGGAL LAHIR'] || row['tanggal_lahir'] || legacyTtl.tanggal || '').trim();
-                            obj.tanggal_lahir = (/^\d{4,6}(\.\d+)?$/.test(rawTglLahir) && excelSerialToISO(rawTglLahir)) ? excelSerialToISO(rawTglLahir) : rawTglLahir;
+                            obj.tanggal_lahir = normalizeToISO(rawTglLahir) || rawTglLahir;
                             obj.gender = String(row['JENIS KELAMIN'] || row['gender'] || 'Laki-laki');
                             const rawTmtTugas = String(row['TMT TUGAS'] || row['tmt_tugas'] || '').trim();
-                            obj.tmt_tugas = (/^\d{4,6}(\.\d+)?$/.test(rawTmtTugas) && excelSerialToISO(rawTmtTugas)) ? excelSerialToISO(rawTmtTugas) : rawTmtTugas;
+                            obj.tmt_tugas = normalizeToISO(rawTmtTugas) || rawTmtTugas;
                             const rawTmtKeluar = String(row['TMT KELUAR'] || row['tmt_keluar'] || '-').trim();
-                            obj.tmt_keluar = (/^\d{4,6}(\.\d+)?$/.test(rawTmtKeluar) && excelSerialToISO(rawTmtKeluar)) ? excelSerialToISO(rawTmtKeluar) : (rawTmtKeluar || '-');
+                            obj.tmt_keluar = normalizeToISO(rawTmtKeluar) || (rawTmtKeluar || '-');
                             obj.status = String(row['STATUS'] || row['status'] || 'GTY');
                             obj.telp = String(row['NOMOR TLPN'] || row['telp'] || '');
                         } else if (type === 'murid') {
@@ -1782,7 +1957,7 @@
                             const legacyTtl = splitTTL(String(row['TTL'] || row['ttl'] || ''));
                             obj.tempat_lahir = String(row['TEMPAT LAHIR'] || row['tempat_lahir'] || legacyTtl.tempat || '');
                             const rawTgl = String(row['TANGGAL LAHIR'] || row['tanggal_lahir'] || legacyTtl.tanggal || '').trim();
-                            obj.tanggal_lahir = (/^\d{4,6}(\.\d+)?$/.test(rawTgl) && excelSerialToISO(rawTgl)) ? excelSerialToISO(rawTgl) : rawTgl;
+                            obj.tanggal_lahir = normalizeToISO(rawTgl) || rawTgl;
                             obj.kelas = String(row['KELAS'] || row['kelas'] || '1A');
                             obj.status = String(row['STATUS'] || row['status'] || 'Aktif');
                             obj.tahun_lulus = String(row['TAHUN LULUS'] || row['tahun_lulus'] || '-');
@@ -1794,7 +1969,8 @@
                             obj.kategori = String(row['KATEGORI'] || row['kategori'] || 'Ruangan');
                             obj.jumlah = parseInt(row['JUMLAH'] || row['jumlah'] || '1', 10) || 1;
                             obj.lokasi = String(row['LOKASI'] || row['lokasi'] || '');
-                            obj.tgl_pengadaan = String(row['TGL PENGADAAN'] || row['TANGGAL PENGADAAN'] || row['tgl_pengadaan'] || '');
+                            const rawPengadaan = String(row['TGL PENGADAAN'] || row['TANGGAL PENGADAAN'] || row['tgl_pengadaan'] || '').trim();
+                            obj.tgl_pengadaan = normalizeToISO(rawPengadaan) || rawPengadaan;
                             obj.kondisi = String(row['KONDISI'] || row['kondisi'] || 'Baik');
                         }
                         appData[type].push(obj);
@@ -1819,14 +1995,15 @@
             tbodyEl.querySelectorAll('.no-print').forEach(el => el.remove());
 
             const printedAt = formatPrintDate();
-            const activeKop = localStorage.getItem(KOP_STORAGE_KEY) || kopImageData;
+            const rawKop = localStorage.getItem(KOP_STORAGE_KEY) || kopImageData || '';
+            const safeKop = (/^(data:image\/(png|jpe?g|webp|gif|svg\+xml);base64,|https?:\/\/|\.?\/)/i.test(rawKop)) ? rawKop : '';
             const win = window.open('', '_blank', 'width=1000,height=700');
             if (!win) {
                 window.print();
                 return;
             }
-            const kopContent = activeKop
-                ? `<div class="kop-img-wrap"><img src="${activeKop}" alt="Kop Surat Sekolah"></div>`
+            const kopContent = safeKop
+                ? `<div class="kop-img-wrap"><img src="${escapeHtml(safeKop)}" alt="Kop Surat Sekolah"></div>`
                 : `
                 <div class="kop-text">
                     <h1>YAYASAN NURUL BURHAN SURYANI</h1>
@@ -1842,7 +2019,7 @@
                 <!DOCTYPE html>
                 <html lang="id">
                 <head>
-                    <title>${title} - Yayasan Nurul Burhan Suryani</title>
+                    <title>${escapeHtml(title)} - Yayasan Nurul Burhan Suryani</title>
                     <style>
                         @page {
                             margin: 18mm 14mm 20mm 14mm;
@@ -1873,7 +2050,6 @@
                         table { width: 100%; border-collapse: collapse; font-size: 11px; }
                         th, td { border: 1px solid #94a3b8; padding: 6px 8px; text-align: left; }
                         th { background: #ecfdf5; color: #064e3b; font-weight: bold; }
-                        .print-photo { width: 34px; height: 34px; object-fit: cover; border-radius: 4px; display: block; margin: 0 auto; }
                         .print-footer-fallback {
                             position: fixed;
                             bottom: 0;
@@ -1887,14 +2063,12 @@
                             padding: 6px 12px;
                             background: #fff;
                         }
-                        @media print {
-                            .print-footer-fallback { display: none; }
-                        }
+                        @media print { .print-footer-fallback { display: none; } }
                     </style>
                 </head>
                 <body>
                     <div class="kop">${kopContent}</div>
-                    <h2>${title}</h2>
+                    <h2>${escapeHtml(title)}</h2>
                     <table>
                         <thead>${theadEl.innerHTML}</thead>
                         <tbody>${tbodyEl.innerHTML}</tbody>
@@ -1904,7 +2078,7 @@
                         <span>Dokumen Resmi SDIT Al-Burhaniyah "B"</span>
                     </div>
                     <script>
-                        window.onload = function() { window.print(); window.close(); };
+                        window.onload = function() { setTimeout(function() { window.print(); window.close(); }, 120); };
                     <\/script>
                 </body>
                 </html>
@@ -1916,7 +2090,7 @@
         function openModal(type, id = null, forceLulus = false) {
             currentModalType = type;
             editingId = id;
-            const item = id ? appData[type].find(i => i.id === id) : {};
+            const item = id ? (appData[type].find(i => i.id === id) || {}) : {};
             const fieldsContainer = document.getElementById('form-fields');
             const titleEl = document.getElementById('modal-title');
 
@@ -1925,6 +2099,7 @@
 
             if (type === 'murid') {
                 const defaultStatus = forceLulus ? 'Lulus' : (item.status || 'Aktif');
+                const tglISO = normalizeToISO(getMuridTanggalLahir(item));
                 titleEl.textContent = id ? 'Edit Data Murid' : (forceLulus ? 'Tambah Murid Lulus' : 'Tambah Murid Baru');
                 fieldsContainer.innerHTML = `
                     <div class="grid grid-cols-2 gap-3">
@@ -1947,7 +2122,7 @@
                     </div>
                     <div class="grid grid-cols-2 gap-3">
                         <div><label class="${labelCls}">Tempat Lahir</label><input required name="tempat_lahir" value="${escapeHtml(getMuridTempatLahir(item))}" class="${inputCls}" placeholder="Contoh: Bekasi"></div>
-                        <div><label class="${labelCls}">Tanggal Lahir</label><input required type="date" name="tanggal_lahir" value="${/^\d{4}-\d{2}-\d{2}$/.test(getMuridTanggalLahir(item)) ? getMuridTanggalLahir(item) : ''}" class="${inputCls}"></div>
+                        <div><label class="${labelCls}">Tanggal Lahir</label><input type="date" name="tanggal_lahir" value="${escapeHtml(tglISO)}" class="${inputCls}"></div>
                     </div>
                     <div class="grid grid-cols-2 gap-3">
                         <div><label class="${labelCls}">Status</label>
@@ -1964,9 +2139,11 @@
                 `;
             } else if (type === 'guru') {
                 currentGuruPhoto = item.foto || '';
-                const tglLahirVal = getGuruTanggalLahir(item);
-                const tmtTugasVal = item.tmt_tugas && item.tmt_tugas !== '-' ? item.tmt_tugas : '';
-                const tmtKeluarVal = item.tmt_keluar && item.tmt_keluar !== '-' ? item.tmt_keluar : '';
+                const tglLahirISO = normalizeToISO(getGuruTanggalLahir(item));
+                const tmtTugasISO = normalizeToISO(item.tmt_tugas);
+                const tmtKeluarISO = normalizeToISO(item.tmt_keluar);
+                const jabatanVal = item.jabatan || item.mapel || '';
+                const statusVal = item.status || 'GTY';
                 titleEl.textContent = id ? 'Edit Data PTK' : 'Tambah Data PTK';
                 fieldsContainer.innerHTML = `
                     <div><label class="${labelCls}">Nama PTK</label><input required name="nama" value="${escapeHtml(item.nama || '')}" class="${inputCls}" placeholder="Nama lengkap & gelar"></div>
@@ -1981,19 +2158,19 @@
                     </div>
                     <div class="grid grid-cols-2 gap-3">
                         <div><label class="${labelCls}">Tempat Lahir</label><input required name="tempat_lahir" value="${escapeHtml(getGuruTempatLahir(item))}" class="${inputCls}" placeholder="Contoh: Bekasi"></div>
-                        <div><label class="${labelCls}">Tanggal Lahir</label><input required type="date" name="tanggal_lahir" value="${/^\d{4}-\d{2}-\d{2}$/.test(tglLahirVal) ? tglLahirVal : ''}" class="${inputCls}"></div>
+                        <div><label class="${labelCls}">Tanggal Lahir</label><input type="date" name="tanggal_lahir" value="${escapeHtml(tglLahirISO)}" class="${inputCls}"></div>
                     </div>
                     <div class="grid grid-cols-2 gap-3">
-                        <div><label class="${labelCls}">Jabatan</label><input required name="jabatan" value="${escapeHtml(item.jabatan || '')}" class="${inputCls}" placeholder="Contoh: Guru Kelas"></div>
+                        <div><label class="${labelCls}">Jabatan</label><input required name="jabatan" value="${escapeHtml(jabatanVal)}" class="${inputCls}" placeholder="Contoh: Guru Kelas"></div>
                         <div><label class="${labelCls}">Status</label>
                             <select name="status" class="${inputCls}">
-                                ${['Aktif','GTY','PNS','PPPK','Honorer','Non-Aktif'].map(s => `<option value="${s}" ${item.status === s ? 'selected' : ''}>${s}</option>`).join('')}
+                                ${['Aktif','GTY','PNS','PPPK','Honorer','Non-Aktif'].map(s => `<option value="${s}" ${statusVal === s ? 'selected' : ''}>${s}</option>`).join('')}
                             </select>
                         </div>
                     </div>
                     <div class="grid grid-cols-2 gap-3">
-                        <div><label class="${labelCls}">TMT Tugas</label><input type="date" name="tmt_tugas" value="${/^\d{4}-\d{2}-\d{2}$/.test(tmtTugasVal) ? tmtTugasVal : ''}" class="${inputCls}"></div>
-                        <div><label class="${labelCls}">TMT Keluar (Opsional)</label><input type="date" name="tmt_keluar" value="${/^\d{4}-\d{2}-\d{2}$/.test(tmtKeluarVal) ? tmtKeluarVal : ''}" class="${inputCls}"></div>
+                        <div><label class="${labelCls}">TMT Tugas</label><input type="date" name="tmt_tugas" value="${escapeHtml(tmtTugasISO)}" class="${inputCls}"></div>
+                        <div><label class="${labelCls}">TMT Keluar (Opsional)</label><input type="date" name="tmt_keluar" value="${escapeHtml(tmtKeluarISO)}" class="${inputCls}"></div>
                     </div>
                     <div><label class="${labelCls}">Nomor Tlpn</label><input required name="telp" value="${escapeHtml(item.telp || '')}" class="${inputCls}" placeholder="0812-xxxx-xxxx"></div>
                     <div class="flex items-center gap-3 pt-1">
@@ -2011,23 +2188,24 @@
                     </div>
                 `;
             } else if (type === 'sapras') {
+                const pengadaanISO = normalizeToISO(item.tgl_pengadaan);
                 titleEl.textContent = id ? 'Edit Sarana Prasarana' : 'Tambah Sarana Prasarana';
                 fieldsContainer.innerHTML = `
                     <div class="grid grid-cols-2 gap-3">
-                        <div><label class="${labelCls}">Kode Aset</label><input required name="kode" value="${item.kode || ''}" class="${inputCls}" placeholder="Contoh: SPR-005"></div>
+                        <div><label class="${labelCls}">Kode Aset</label><input required name="kode" value="${escapeHtml(item.kode || '')}" class="${inputCls}" placeholder="Contoh: SPR-005"></div>
                         <div><label class="${labelCls}">Kategori</label>
                             <select name="kategori" class="${inputCls}">
                                 ${['Ruangan','Elektronik','Furnitur','Olahraga','Buku & ATK'].map(k => `<option value="${k}" ${item.kategori === k ? 'selected' : ''}>${k}</option>`).join('')}
                             </select>
                         </div>
                     </div>
-                    <div><label class="${labelCls}">Nama Fasilitas</label><input required name="nama" value="${item.nama || ''}" class="${inputCls}" placeholder="Contoh: Laptop Operasional"></div>
+                    <div><label class="${labelCls}">Nama Fasilitas</label><input required name="nama" value="${escapeHtml(item.nama || '')}" class="${inputCls}" placeholder="Contoh: Laptop Operasional"></div>
                     <div class="grid grid-cols-2 gap-3">
-                        <div><label class="${labelCls}">Jumlah</label><input required type="number" min="1" name="jumlah" value="${item.jumlah || 1}" class="${inputCls}"></div>
-                        <div><label class="${labelCls}">Lokasi</label><input required name="lokasi" value="${item.lokasi || ''}" class="${inputCls}" placeholder="Contoh: Ruang TU"></div>
+                        <div><label class="${labelCls}">Jumlah</label><input required type="number" min="1" name="jumlah" value="${escapeHtml(item.jumlah || 1)}" class="${inputCls}"></div>
+                        <div><label class="${labelCls}">Lokasi</label><input required name="lokasi" value="${escapeHtml(item.lokasi || '')}" class="${inputCls}" placeholder="Contoh: Ruang TU"></div>
                     </div>
                     <div class="grid grid-cols-2 gap-3">
-                        <div><label class="${labelCls}">Tanggal Pengadaan</label><input type="date" name="tgl_pengadaan" value="${item.tgl_pengadaan || ''}" class="${inputCls}"></div>
+                        <div><label class="${labelCls}">Tanggal Pengadaan</label><input type="date" name="tgl_pengadaan" value="${escapeHtml(pengadaanISO)}" class="${inputCls}"></div>
                         <div><label class="${labelCls}">Kondisi</label>
                             <select name="kondisi" class="${inputCls}">
                                 ${['Baik','Perbaikan','Rusak'].map(c => `<option value="${c}" ${item.kondisi === c ? 'selected' : ''}>${c}</option>`).join('')}
@@ -2090,8 +2268,12 @@
             e.preventDefault();
             const formData = new FormData(e.target);
             const obj = Object.fromEntries(formData.entries());
+            const existing = editingId ? appData[currentModalType].find(i => i.id === editingId) : null;
+
             if (obj.jumlah) obj.jumlah = Math.max(1, parseInt(obj.jumlah, 10) || 1);
             if (currentModalType === 'murid') {
+                const prevTgl = existing ? getMuridTanggalLahir(existing) : '';
+                obj.tanggal_lahir = (obj.tanggal_lahir || '').trim() || prevTgl || '';
                 if (obj.status === 'Lulus') {
                     obj.tahun_lulus = (obj.tahun_lulus || '').trim() || String(new Date().getFullYear());
                 } else {
@@ -2100,7 +2282,16 @@
             }
             if (currentModalType === 'guru') {
                 obj.foto = currentGuruPhoto || '';
-                obj.tmt_keluar = (obj.tmt_keluar || '').trim() || '-';
+                const prevTgl = existing ? getGuruTanggalLahir(existing) : '';
+                const prevTugas = existing ? existing.tmt_tugas : '';
+                const prevKeluar = existing ? existing.tmt_keluar : '-';
+                obj.tanggal_lahir = (obj.tanggal_lahir || '').trim() || prevTgl || '';
+                obj.tmt_tugas = (obj.tmt_tugas || '').trim() || (prevTugas && prevTugas !== '-' ? prevTugas : '');
+                obj.tmt_keluar = (obj.tmt_keluar || '').trim() || (prevKeluar || '-');
+            }
+            if (currentModalType === 'sapras') {
+                const prevPengadaan = existing ? existing.tgl_pengadaan : '';
+                obj.tgl_pengadaan = (obj.tgl_pengadaan || '').trim() || prevPengadaan || '';
             }
 
             if (editingId) {
@@ -2150,7 +2341,31 @@
             });
         }
 
+        function bindModalBackdropAndEscape() {
+            ['modal-overlay', 'account-overlay', 'confirm-overlay'].forEach((id) => {
+                const el = document.getElementById(id);
+                if (!el || el.dataset.backdropBound === 'true') return;
+                el.dataset.backdropBound = 'true';
+                el.addEventListener('click', (e) => {
+                    if (e.target !== el) return;
+                    if (id === 'modal-overlay') closeModal();
+                    if (id === 'account-overlay') closeAccountModal();
+                    if (id === 'confirm-overlay') closeConfirm();
+                });
+            });
+
+            if (document.body.dataset.escBound === 'true') return;
+            document.body.dataset.escBound = 'true';
+            document.addEventListener('keydown', (e) => {
+                if (e.key !== 'Escape') return;
+                closeModal();
+                closeAccountModal();
+                closeConfirm();
+            });
+        }
+
         bindConfirmDeleteListener();
+        bindModalBackdropAndEscape();
 
         window.addEventListener('storage', (event) => {
             if (event.key === LOGO_STORAGE_KEY) {
@@ -2173,7 +2388,10 @@
         // Initialize on load
         window.onload = function() {
             bindConfirmDeleteListener();
+            bindModalBackdropAndEscape();
             lucide.createIcons();
+            updateHeaderDateTime();
+            setInterval(updateHeaderDateTime, 1000);
             applySchoolLogo();
             applyKopPreview();
             applyLoginBg();
